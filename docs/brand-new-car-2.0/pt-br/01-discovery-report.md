@@ -345,7 +345,7 @@ Não assumir API oficial gratuita Webmotors ou FIPE. Não scrape extra na AWS (m
 
 ### 12.4 Use case (discovery)
 
-Dono: Peugeot 2008 Allure 1.6 AT, MY 2019, adquirido ~R$60.000.
+Configuration de exemplo: um SUV compacto como Peugeot 2008 Allure 1.6 AT, MY 2019. Isto é um exemplo de produto, não um registro pessoal de aquisição.
 
 Resposta honesta **depois** de history de observations: distribuição de listed prices do mesmo `vehicle_config_id` (e UF opcional), n por período, median/P25/P75, nominal e IPCA-real, vs segment SUV-C mais frouxo. Caption: não é o sale price deste VIN; não prova valorização **deste** carro.
 
