@@ -347,7 +347,7 @@ Do not assume a free official Webmotors or FIPE API. Do not scrape extra sources
 
 ### 12.4 Example use case (discovery)
 
-Owner: Peugeot 2008 Allure 1.6 AT, MY 2019, acquired ~R$60.000.
+Example configuration: a compact SUV such as Peugeot 2008 Allure 1.6 AT, MY 2019. This is a product example, not a personal acquisition record.
 
 Honest product answer **after** observation history exists: distribution of **listed** prices for the same `vehicle_config_id` (and optionally same UF), with n per period, median/P25/P75, nominal and IPCA-real, vs looser SUV-C segment. Explicit caption: not the sale price of *this* VIN; not proof of appreciation of *this* car.
 

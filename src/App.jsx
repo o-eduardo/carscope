@@ -32,7 +32,7 @@ export default function App() {
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                Simulador Financeiro
+                CarScope
               </h1>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:block">
                 Impacto da compra de veículo no seu orçamento

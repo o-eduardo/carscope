@@ -78,7 +78,7 @@ O resto deste documento detalha bugs, gaps por subsistema e um backlog priorizad
 1. **Depreciação e valor de revenda — ausente por completo.** Nenhum `grep` encontra. Para um usado, a depreciação costuma superar os juros. Sem isto não há TCO real nem alerta de **equity negativo** (dever mais que o carro vale — risco alto em 60x).
 2. **CET real (IRR) — não existe.** O exibido é `taxa + 0,45pp` (`calculations.js:345`), decorativo, e rotulado "CET a.m." quando CET é anual (`ScenarioFinancingTab.jsx:93`). Precisa ser a TIR do fluxo entrada→parcelas.
 3. **À vista vs. financiado — nunca comparado.** A taxa (~2%/mês ≈ 27%/ano) supera muito qualquer rendimento; o custo de financiar vs. esperar/pagar à vista não é quantificado.
-4. **Custo de oportunidade da entrada** — os ~R$30k parados não têm rendimento alternativo modelado.
+4. **Custo de oportunidade da entrada** — o valor parado na entrada não tem rendimento alternativo modelado.
 5. **Amortização / quitação antecipada** — sem tabela de amortização, sem split juros/principal, sem simular quitar antes.
 6. **Sensibilidade unidimensional** — varia só a parcela (variável *derivada*); não varia taxa, prazo, entrada ou preço.
 7. **Comparação de bancos lado a lado** — exige criar cenários separados; sem painel comparativo direto.

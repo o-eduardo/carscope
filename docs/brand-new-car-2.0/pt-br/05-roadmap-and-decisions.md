@@ -252,7 +252,7 @@ São **candidatos** a escrever como `docs/adr/NNNN.md` quando a implementação 
 | Q3 | Host do frontend | Cloudflare Pages / GitHub Pages / S3+CloudFront | **Pages** (CF ou GH) |
 | Q4 | Modelo de persistência da Phase 1 | Blob / itens de entidade | **Blob** |
 | Q5 | Inicializar git neste workspace | Sim / depois | **Sim antes de CI e issues GitHub** |
-| Q6 | Repo público vs privado | Portfólio público / privado | Sem resposta — afeta `reponse.json` e samples |
+| Q6 | Repo público vs privado | Portfólio público / privado | **Portfólio público.** Não publicar `reponse.json`, samples vivos, cookies nem dados pessoais |
 | Q7 | Curva de taxa BV | Manter espelho Santander / coletar cotações reais | Manter espelho até existir dado |
 | Q8 | FIPE no produto | Pular / API licenciada / scrape não oficial só local | **Pular overlay até access explícito**; nunca scrape cloud |
 | Q9 | AMI na Phase 3 vs esperar histórico plurianual | Entregar descriptive com n-gate / esperar | **Entregar Phase 3 descriptive** com estados de sample esparso |

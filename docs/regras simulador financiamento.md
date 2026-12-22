@@ -195,7 +195,7 @@ Observado nas simulações — o banco limita o prazo para carros antigos:
 
 ### Regra de viabilidade da parcela
 
-Com base no perfil financeiro analisado (renda líquida ~R$ 8.900):
+Faixas de conforto usadas pelo simulador, independentes de um perfil financeiro pessoal:
 
 ```
 // Faixas de conforto observadas na análise
