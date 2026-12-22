@@ -1,0 +1,91 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Simulador Financeiro — API de persistência (Fase 2)
+
+Parameters:
+  ApiKeyValue:
+    Type: String
+    NoEcho: true
+    Description: API Key para proteger os endpoints (uso pessoal)
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 10
+    MemorySize: 128
+
+Resources:
+  SimuladorTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: simulador-financeiro-data
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+
+  SimuladorApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.handler
+      CodeUri: lambda/
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref SimuladorTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SimuladorTable
+      Events:
+        GetData:
+          Type: Api
+          Properties:
+            Path: /data
+            Method: GET
+            Auth:
+              ApiKeyRequired: true
+        PutData:
+          Type: Api
+          Properties:
+            Path: /data
+            Method: PUT
+            Auth:
+              ApiKeyRequired: true
+
+  SimuladorApiKey:
+    Type: AWS::ApiGateway::ApiKey
+    DependsOn: SimuladorApiFunction
+    Properties:
+      Name: simulador-financeiro-key
+      Enabled: true
+      Value: !Ref ApiKeyValue
+
+  SimuladorApiUsagePlan:
+    Type: AWS::ApiGateway::UsagePlan
+    DependsOn: SimuladorApiFunction
+    Properties:
+      UsagePlanName: simulador-financeiro-plan
+      ApiStages:
+        - ApiId: !Ref ServerlessRestApi
+          Stage: Prod
+
+  SimuladorApiUsagePlanKey:
+    Type: AWS::ApiGateway::UsagePlanKey
+    Properties:
+      KeyId: !Ref SimuladorApiKey
+      KeyType: API_KEY
+      UsagePlanId: !Ref SimuladorApiUsagePlan
+
+Outputs:
+  ApiUrl:
+    Description: URL base da API (append /data)
+    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/data'
+  TableName:
+    Description: Nome da tabela DynamoDB
+    Value: !Ref SimuladorTable

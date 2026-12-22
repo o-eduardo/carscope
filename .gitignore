@@ -1,0 +1,75 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies and build
+node_modules/
+dist/
+dist-ssr/
+*.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Local databases and orchestrator state
+*.db
+*.sqlite
+*.sqlite3
+airflow.db
+airflow.cfg
+unittests.cfg
+
+# Editor and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.claude/
+.cursor/
+
+# Webmotors captures, hunt output, and listing dumps
+scripts/samples/**
+!scripts/samples/.gitkeep
+results/
+reponse.json
+response.json
+*.jpg
+*.jpeg
+*.webp
+!docs/**/*.png
+!public/**
+
+# Personal / operator-specific hunt configuration
+scripts/lanes.local.json
+scripts/lanes.json.local
+
+# Generated reports that may contain listing or seller data
+pente-fino-*.md
+pente-fino-*.json
+achados-*.json
+achados-*.md

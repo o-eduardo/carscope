@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* Car Hunter grava results/ e synca scripts/lanes.json no fim da busca —
+   se o Tailwind/Vite assistirem esses paths, o HMR remonta o app e o modal some. */
+@source not "../results/**/*";
+@source not "../scripts/**/*";
+@source not "../docs/**/*";
+@source not "../.venv/**/*";
+
+@theme {
+  --color-zinc-925: #0c0c0f;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Base styles */
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-[#09090b] text-zinc-50;
+}
+
+/* Card component */
+.card {
+  @apply bg-white border border-zinc-200 rounded-xl shadow-sm p-5 transition-all duration-300;
+}
+.dark .card {
+  @apply bg-zinc-925 border-zinc-800;
+}
+
+/* Input styling */
+.input-field {
+  @apply w-full bg-white border border-zinc-200 rounded-lg px-3 py-2 text-sm shadow-sm
+    focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500
+    text-zinc-900 transition-all placeholder:text-zinc-400;
+}
+.dark .input-field {
+  @apply bg-[#09090b] border-zinc-800 text-zinc-100 placeholder:text-zinc-600;
+}
+
+/* Select styling */
+.select-field {
+  @apply w-full bg-white border border-zinc-200 rounded-lg px-3 py-2 text-sm shadow-sm
+    focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500
+    text-zinc-900 transition-all appearance-none cursor-pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  padding-right: 2rem;
+}
+.dark .select-field {
+  @apply bg-[#09090b] border-zinc-800 text-zinc-100;
+}
+
+/* Label styling */
+.input-label {
+  @apply block text-xs font-medium text-zinc-500 mb-1.5;
+}
+.dark .input-label {
+  @apply text-zinc-400;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2 text-sm font-medium
+    transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-zinc-50 text-zinc-700 border border-zinc-200 rounded-lg px-4 py-2
+    text-sm font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+.dark .btn-secondary {
+  @apply bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border-zinc-700;
+}
+
+.btn-danger {
+  @apply bg-rose-600 hover:bg-rose-700 text-white rounded-lg px-4 py-2 text-sm font-medium
+    transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+
+.btn-ghost {
+  @apply text-blue-600 hover:bg-blue-50 rounded-lg px-4 py-2 text-sm font-medium
+    transition-colors bg-transparent border border-transparent cursor-pointer;
+}
+.dark .btn-ghost {
+  @apply text-blue-400 hover:bg-blue-900/30;
+}
+
+.btn-icon {
+  @apply p-2 rounded-lg transition-colors hover:bg-zinc-100 text-zinc-500 cursor-pointer;
+}
+.dark .btn-icon {
+  @apply hover:bg-zinc-800 text-zinc-400;
+}
+
+/* Badge variants */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+.badge-excellent {
+  @apply bg-emerald-100 text-emerald-700;
+}
+.dark .badge-excellent {
+  @apply bg-emerald-900/30 text-emerald-400;
+}
+
+.badge-good {
+  @apply bg-blue-100 text-blue-700;
+}
+.dark .badge-good {
+  @apply bg-blue-900/30 text-blue-400;
+}
+
+.badge-warning {
+  @apply bg-amber-100 text-amber-700;
+}
+.dark .badge-warning {
+  @apply bg-amber-900/30 text-amber-400;
+}
+
+.badge-critical {
+  @apply bg-rose-100 text-rose-700;
+}
+.dark .badge-critical {
+  @apply bg-rose-900/30 text-rose-400;
+}
+
+/* Tab styles */
+.tab {
+  @apply px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-zinc-500
+    hover:text-zinc-700 hover:border-zinc-300 transition-all cursor-pointer whitespace-nowrap;
+}
+.dark .tab {
+  @apply hover:text-zinc-300 hover:border-zinc-600;
+}
+
+.tab-active {
+  @apply border-blue-500 text-blue-600;
+}
+.dark .tab-active {
+  @apply border-blue-400 text-blue-400;
+}
+
+/* KPI Card */
+.kpi-card {
+  @apply bg-white border border-zinc-200 rounded-xl shadow-sm p-5 transition-all duration-300 flex flex-col gap-1;
+}
+.dark .kpi-card {
+  @apply bg-zinc-925 border-zinc-800;
+}
+
+.kpi-value {
+  @apply text-2xl font-bold tracking-tight font-mono;
+}
+
+.kpi-label {
+  @apply text-xs font-medium text-zinc-500 uppercase tracking-wider;
+}
+.dark .kpi-label {
+  @apply text-zinc-400;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-300 rounded-full;
+}
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-zinc-700;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Central de Decisão */
+.decision-hero {
+  @apply shadow-md;
+}
+
+.rank-row-highlight {
+  @apply ring-1 ring-emerald-200/60 dark:ring-emerald-800/40;
+}

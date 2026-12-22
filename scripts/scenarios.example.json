@@ -1,0 +1,16 @@
+[
+  {
+    "name": "demo-sp-2020-automatic",
+    "description": "Synthetic example. Prefer lanes in docs/webmotors-car-hunter-lanes.md.",
+    "state_slug": "sp",
+    "city_slug": "sao-paulo",
+    "year_from": 2020,
+    "year_to": 2020,
+    "km_max": 70000,
+    "price_max": 70000,
+    "transmission": "automatic",
+    "sellers": ["pf", "loja", "concessionaria"],
+    "attributes": [],
+    "max_pages": 1
+  }
+]

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Hunter</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a222c;
+      --border: #2a3542;
+      --text: #e8eef4;
+      --muted: #8b9aab;
+      --accent: #3d8bfd;
+      --accent-hover: #5a9dff;
+      --ok: #3ecf8e;
+      --err: #f07178;
+      --warn: #e6b450;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 650;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      min-width: 180px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      flex: 1;
+      min-width: 200px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--muted); }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      margin-top: 14px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.running { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+    .dot.ok { background: var(--ok); }
+    .dot.error { background: var(--err); }
+    .progress {
+      height: 6px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      max-height: 220px;
+      overflow-y: auto;
+      color: var(--muted);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .log .line { margin: 0 0 2px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .card .n {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .card .l {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .hidden { display: none; }
+
+    .report-title {
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .report-section {
+      margin-top: 22px;
+    }
+    .report-section:first-of-type { margin-top: 0; }
+    .report-section h3 {
+      font-size: 0.95rem;
+      font-weight: 650;
+      margin: 0 0 10px;
+    }
+    .report-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 10px 0 0;
+    }
+    .report-meta code {
+      color: var(--text);
+      background: var(--bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    .report-empty {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .report-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+    table.report {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 640px;
+    }
+    table.report th,
+    table.report td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.report th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    table.report td a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    table.report td a:hover { text-decoration: underline; }
+    table.report.metrics {
+      min-width: 0;
+      max-width: 320px;
+    }
+    table.report.metrics td:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.lead_quente { background: rgba(61, 139, 253, 0.2); color: var(--accent-hover); }
+    .badge.achado { background: rgba(62, 207, 142, 0.18); color: var(--ok); }
+    .badge.obvio { background: rgba(230, 180, 80, 0.18); color: var(--warn); }
+    .badge.rebaixar { background: rgba(240, 113, 120, 0.15); color: var(--err); }
+    .badge.descartado { background: rgba(139, 154, 171, 0.15); color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Car Hunter</h1>
+    <p class="sub">Roda as lanes Webmotors, tria e exporta o report local.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label for="schedule">Schedule</label>
+          <select id="schedule">
+            <option value="daily">daily — todas as lanes</option>
+            <option value="quick">quick — lanes core</option>
+            <option value="loja">loja — só loja/concessionária</option>
+          </select>
+        </div>
+        <div style="flex:1; align-self:flex-end;">
+          <button id="runBtn" class="btn-primary" type="button">Rodar todas as lanes</button>
+        </div>
+      </div>
+      <div class="status">
+        <span id="dot" class="dot"></span>
+        <span id="statusText">Pronto</span>
+      </div>
+      <div class="progress"><span id="bar"></span></div>
+    </div>
+
+    <div class="panel">
+      <label>Log</label>
+      <div id="log" class="log"></div>
+    </div>
+
+    <div id="summaryPanel" class="panel hidden">
+      <label>Resumo</label>
+      <div class="cards" id="cards"></div>
+      <div class="actions">
+        <button id="viewResults" class="btn-primary" type="button" style="flex:0; min-width:auto;">Ver resultados</button>
+        <button id="openReport" class="btn-secondary" type="button">Abrir report</button>
+        <button id="openFolder" class="btn-secondary" type="button">Abrir pasta results</button>
+      </div>
+    </div>
+
+    <div id="reportPanel" class="panel hidden">
+      <div id="reportBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const runBtn = document.getElementById("runBtn");
+    const scheduleEl = document.getElementById("schedule");
+    const statusText = document.getElementById("statusText");
+    const dot = document.getElementById("dot");
+    const bar = document.getElementById("bar");
+    const logEl = document.getElementById("log");
+    const summaryPanel = document.getElementById("summaryPanel");
+    const reportPanel = document.getElementById("reportPanel");
+    const reportBody = document.getElementById("reportBody");
+    const cards = document.getElementById("cards");
+
+    let es = null;
+    let totalLanes = 0;
+
+    function setStatus(kind, text) {
+      dot.className = "dot" + (kind ? " " + kind : "");
+      statusText.textContent = text;
+    }
+
+    function appendLog(msg) {
+      const line = document.createElement("div");
+      line.className = "line";
+      line.textContent = msg;
+      logEl.appendChild(line);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function setProgress(i, n) {
+      if (!n) { bar.style.width = "0%"; return; }
+      bar.style.width = Math.min(100, Math.round((i / n) * 100)) + "%";
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCell(cell) {
+      if (cell && typeof cell === "object") {
+        if (cell.type === "link") {
+          const href = cell.href || "";
+          const label = cell.label || "abrir";
+          if (!href) return "—";
+          return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+        }
+        if (cell.type === "status") {
+          const value = cell.value || "";
+          const label = cell.label || value;
+          return `<span class="badge ${escapeHtml(value)}">${escapeHtml(label)}</span>`;
+        }
+      }
+      return escapeHtml(cell);
+    }
+
+    function metricsTable(metrics) {
+      const body = (metrics || []).map((m) =>
+        `<tr><td>${escapeHtml(m.label)}</td><td>${escapeHtml(m.value)}</td></tr>`
+      ).join("");
+      return `<div class="table-wrap"><table class="report metrics"><thead><tr><th>Métrica</th><th>Valor</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    function dataTable(columns, rows) {
+      const th = (columns || []).map((h) => `<th>${escapeHtml(h)}</th>`).join("");
+      const body = (rows || []).map((row) =>
+        `<tr>${(row || []).map((c) => `<td>${renderCell(c)}</td>`).join("")}</tr>`
+      ).join("");
+      return `<div class="table-wrap"><table class="report"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    function renderSection(section) {
+      if (!section) return "";
+      if (section.kind === "empty") {
+        return `<div class="report-section"><p class="report-empty">${escapeHtml(section.text || "Nenhum achado relevante nesta execução.")}</p></div>`;
+      }
+      let html = `<div class="report-section">`;
+      if (section.title) {
+        html += `<h3>${escapeHtml(section.title)}</h3>`;
+      }
+      if (section.note) {
+        html += `<p class="report-meta">${escapeHtml(section.note)}</p>`;
+      }
+      if (section.kind === "table") {
+        html += dataTable(section.columns, section.rows);
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderReport(payload) {
+      const view = payload.view || (payload.report && payload.report.view) || null;
+      if (!view) {
+        appendLog("Report sem view estruturada");
+        reportPanel.classList.add("hidden");
+        return;
+      }
+
+      let html = `<h2 class="report-title">${escapeHtml(view.title || "Car Hunter — Achados")}</h2>`;
+      html += `<div class="report-section"><h3>Resumo</h3>`;
+      html += metricsTable(view.metrics);
+      if (view.schedule) {
+        html += `<p class="report-meta"><strong>Schedule:</strong> <code>${escapeHtml(view.schedule)}</code></p>`;
+      }
+      if (view.lanes_ids && view.lanes_ids.length) {
+        html += `<p class="report-meta"><strong>Lanes:</strong> ${escapeHtml(view.lanes_ids.join(", "))}</p>`;
+      }
+      html += `</div>`;
+
+      for (const section of view.sections || []) {
+        html += renderSection(section);
+      }
+
+      if (view.footer) {
+        html += `<div class="report-footer">${escapeHtml(view.footer)}</div>`;
+      }
+
+      reportBody.innerHTML = html;
+      reportPanel.classList.remove("hidden");
+    }
+
+    async function loadReport() {
+      try {
+        const res = await fetch("/api/report");
+        const body = await res.json();
+        if (!res.ok) {
+          appendLog(body.detail || "Sem report");
+          reportPanel.classList.add("hidden");
+          return;
+        }
+        renderReport(body);
+      } catch (err) {
+        appendLog(String(err));
+      }
+    }
+
+    function showSummary(s) {
+      summaryPanel.classList.remove("hidden");
+      const items = [
+        ["Lanes", s.lanes_run],
+        ["Triados", s.triados],
+        ["Leads", s.leads],
+        ["Achados", s.achados],
+        ["Descartados", s.descartados],
+      ];
+      cards.innerHTML = items.map(([l, n]) =>
+        `<div class="card"><div class="n">${n ?? 0}</div><div class="l">${l}</div></div>`
+      ).join("");
+    }
+
+    function connectEvents() {
+      if (es) es.close();
+      es = new EventSource("/api/events");
+      es.onmessage = (ev) => {
+        let data;
+        try { data = JSON.parse(ev.data); } catch { return; }
+        if (data.type === "progress") {
+          const p = data.payload || {};
+          if (p.message) appendLog(p.message);
+          if (p.n) totalLanes = p.n;
+          if (p.i && p.n) setProgress(p.i, p.n);
+          if (p.phase === "lanes_ready" && p.n) setProgress(0, p.n);
+          if (p.phase === "done") {
+            setProgress(1, 1);
+            setStatus("ok", "Concluído");
+            runBtn.disabled = false;
+            if (p.summary) showSummary(p.summary);
+            loadReport();
+          }
+          if (p.phase === "error") {
+            setStatus("error", p.message || "Erro");
+            runBtn.disabled = false;
+          }
+        }
+        if (data.type === "status") {
+          if (data.running) {
+            setStatus("running", "Rodando…");
+            runBtn.disabled = true;
+          }
+        }
+      };
+    }
+
+    runBtn.addEventListener("click", async () => {
+      logEl.innerHTML = "";
+      summaryPanel.classList.add("hidden");
+      reportPanel.classList.add("hidden");
+      setProgress(0, 1);
+      runBtn.disabled = true;
+      setStatus("running", "Iniciando…");
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            schedule: scheduleEl.value,
+            include_rejected: 10,
+          }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          setStatus("error", body.detail || "Não foi possível iniciar");
+          runBtn.disabled = false;
+          appendLog(body.detail || JSON.stringify(body));
+        }
+      } catch (err) {
+        setStatus("error", "Falha de rede");
+        runBtn.disabled = false;
+        appendLog(String(err));
+      }
+    });
+
+    document.getElementById("viewResults").addEventListener("click", () => {
+      loadReport().then(() => {
+        reportPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    document.getElementById("openReport").addEventListener("click", () => {
+      fetch("/api/open-report").then((r) => r.json()).then((b) => {
+        if (!b.ok) appendLog(b.detail || "Sem report");
+      });
+    });
+    document.getElementById("openFolder").addEventListener("click", () => {
+      fetch("/api/open-results").then((r) => r.json());
+    });
+
+    function scheduleOptionLabel(name, info) {
+      const n = info.n ?? 0;
+      return `${info.label || name} (${n})`;
+    }
+
+    async function loadSchedules() {
+      try {
+        const res = await fetch("/api/schedules");
+        const data = await res.json();
+        if (!res.ok) return;
+        const current = scheduleEl.value;
+        scheduleEl.innerHTML = "";
+        const preferred = ["daily", "quick", "loja"];
+        const names = [
+          ...preferred.filter((n) => data[n]),
+          ...Object.keys(data).filter((n) => !preferred.includes(n)),
+        ];
+        for (const name of names) {
+          const info = data[name];
+          if (!info) continue;
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = scheduleOptionLabel(name, info);
+          scheduleEl.appendChild(opt);
+        }
+        if (current && data[current]) scheduleEl.value = current;
+      } catch (err) {
+        appendLog(String(err));
+      }
+    }
+
+    connectEvents();
+    loadSchedules();
+    fetch("/api/status").then((r) => r.json()).then((s) => {
+      if (s.running) {
+        setStatus("running", "Rodando…");
+        runBtn.disabled = true;
+      }
+      if (s.last_summary) {
+        showSummary(s.last_summary);
+        loadReport();
+      }
+    });
+  </script>
+</body>
+</html>

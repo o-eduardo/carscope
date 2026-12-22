@@ -1,0 +1,30 @@
+name: Technical task
+description: Track engineering, documentation, or infrastructure work
+title: "chore: "
+labels: ["chore"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - app
+        - hunter
+        - data-platform
+        - infra
+        - docs
+        - security
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Spec or ADR links
+    validations:
+      required: false

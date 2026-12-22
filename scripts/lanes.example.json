@@ -1,0 +1,44 @@
+{
+  "schedules": {
+    "daily": "all",
+    "quick": [
+      "DEMO-SP-AUTO"
+    ]
+  },
+  "lanes": [
+    {
+      "id": "DEMO-SP-AUTO",
+      "name": "Demo automatic listings",
+      "group": "A",
+      "filters": {
+        "state_slug": "sp",
+        "city_slug": "sao-paulo",
+        "state_label": "São Paulo",
+        "year_from": 2018,
+        "year_to": 2022,
+        "km_max": 80000,
+        "km_min": null,
+        "price_max": 70000,
+        "price_min": null,
+        "transmission": "automatic",
+        "sellers": [
+          "pf",
+          "loja",
+          "concessionaria"
+        ],
+        "attributes": [],
+        "order": 5,
+        "display_per_page": 47,
+        "geo": [
+          -23.5505199,
+          -46.6333094,
+          50
+        ]
+      },
+      "max_pages": 1,
+      "price_target": 65000,
+      "enabled": true,
+      "notes": "Synthetic example lane for local development."
+    }
+  ]
+}
