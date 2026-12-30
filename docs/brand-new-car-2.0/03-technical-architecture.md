@@ -1,11 +1,13 @@
 # Deliverable 3 — Technical Architecture Specification
 
 **Product:** CarScope (existing specs: Brand New Car 2.0)  
-**Companion:** [01-discovery-report.md](01-discovery-report.md) · [02-prd.md](02-prd.md) · [04-data-architecture.md](04-data-architecture.md) · [06-architecture-review.md](06-architecture-review.md)
+**Companion:** [01-discovery-report.md](01-discovery-report.md) · [02-prd.md](02-prd.md) · [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) · [carscope-data 06](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/06-architecture-review.md)
 
 This document specifies the **target** architecture. It is not a rewrite of working engines. Alternatives and trade-offs are explicit.
 
 **Review update (2026-12-21):** hybrid local ingest + S3 lake + on-demand Fargate processing. Capability status is marked **Implemented**, **Planned**, or **Proposed**.
+
+**Split update (2026-12-30):** this file remains the Application Platform spec. Automotive Data Platform runtime, integration, and DE cost now live in [`carscope-data` 03-data-platform.md](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/03-data-platform.md). Where sections 3, 4, and 10 below still describe Airflow, S3, or Fargate as the active data MVP, the data-repo ADRs win. Cognito and app deploy stay deferred.
 
 ---
 
@@ -156,13 +158,13 @@ Phase 3 AMI consume: additional static JSON objects, e.g. `market/ami_series_lat
 
 Keep in `src/utils/`: `calculations.js`, `ratingEngine.js`, `decisionScore.js`, `ownershipProjection.js`, `healthClassifier.js`, `financingComparison.js`.
 
-Python `scripts/webmotors/rating.py` should eventually **call shared fixtures or a documented contract** (ADR-004) rather than diverge.
+Python rating in `carscope-data` (`scripts/webmotors/rating.py`) should eventually **call shared fixtures or a documented contract** rather than diverge. Until Gold publishes rating, the JS×Python copies stay flagged.
 
 ---
 
 ## 3. Automotive Data Platform
 
-See [04](04-data-architecture.md) for models and contracts. Runtime decisions:
+See [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) for models and contracts. Runtime decisions:
 
 | Component | Responsibility | Status | Why this, not more |
 |-----------|----------------|--------|--------------------|
@@ -558,4 +560,4 @@ Personal/portfolio scale should stay low in Scenario 2 if jobs stop. Record the 
 
 ## 12. Open technical items
 
-See [05](05-roadmap-and-decisions.md) for product-owner approvals and ADR candidates. See [06](06-architecture-review.md) for the review that produced this revision.
+See [05](05-roadmap-and-decisions.md) for product-owner approvals and ADR candidates. See [carscope-data 06](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/06-architecture-review.md) for the review that produced this revision.

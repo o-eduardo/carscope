@@ -25,7 +25,7 @@ export async function fetchSchedules() {
     res = await fetch(`${BASE}/schedules`);
   } catch {
     const err = new Error(
-      'Car Hunter offline. Inicie com: python scripts/car_hunter_app.py --api-only'
+      'Car Hunter offline. Inicie o operador no repositório carscope-data (porta 8765).'
     );
     err.code = 'OFFLINE';
     throw err;
@@ -43,7 +43,7 @@ export async function getStatus() {
     res = await fetch(`${BASE}/status`);
   } catch {
     const err = new Error(
-      'Car Hunter offline. Inicie com: python scripts/car_hunter_app.py --api-only'
+      'Car Hunter offline. Inicie o operador no repositório carscope-data (porta 8765).'
     );
     err.code = 'OFFLINE';
     throw err;
@@ -70,7 +70,7 @@ export async function startRun(opts = {}) {
     });
   } catch {
     const err = new Error(
-      'Car Hunter offline. Inicie com: python scripts/car_hunter_app.py --api-only'
+      'Car Hunter offline. Inicie o operador no repositório carscope-data (porta 8765).'
     );
     err.code = 'OFFLINE';
     throw err;
@@ -88,7 +88,7 @@ export async function fetchImportBundle() {
     res = await fetch(`${BASE}/import-bundle`);
   } catch {
     const err = new Error(
-      'Car Hunter offline. Inicie com: python scripts/car_hunter_app.py --api-only'
+      'Car Hunter offline. Inicie o operador no repositório carscope-data (porta 8765).'
     );
     err.code = 'OFFLINE';
     throw err;

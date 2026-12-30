@@ -1,11 +1,13 @@
 # Deliverable 5 — Roadmap e decisões
 
 **Produto:** CarScope (specs existentes: Brand New Car 2.0)  
-**Companion:** [01](01-discovery-report.md) · [02](02-prd.md) · [03](03-technical-architecture.md) · [04](04-data-architecture.md) · [06](06-architecture-review.md) · [07](07-portfolio-case.md)
+**Companion:** [01](01-discovery-report.md) · [02](02-prd.md) · [03](03-technical-architecture.md) · [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) · [carscope-data 06](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/06-architecture-review.md) · [carscope-data 07](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/07-portfolio-case.md)
 
 Esta fase **não implementa** o produto. Ela sequencia o trabalho e registra decisões.
 
 **Review update (2026-12-21):** o roadmap de Data Engineering agora inclui S3, processamento Fargate on-demand, Terraform e replay de Bronze. A Phase 1 da aplicação permanece inalterada.
+
+**Atualização da separação (2026-12-30):** a ADP foi para [`carscope-data`](https://github.com/o-eduardo/carscope-data) e agora é prioridade 1. DE-1…DE-4 são substituídos lá por L0–L4 (local-first, Dagster, Iceberg, Soda). Hosting, Cognito e API remota desta app ficam fora do plano ativo. Iceberg entra no MVP de dados. Spark e Kafka continuam fora.
 
 ---
 
@@ -13,22 +15,22 @@ Esta fase **não implementa** o produto. Ela sequencia o trabalho e registra dec
 
 Um produto, quatro planos:
 
-1. **Product runtime** — SPA React existente + SAM Lambda + blob JSON DynamoDB **por usuário**; Cognito quando identity for aprovada; SPA em host estático de baixo custo.
-2. **Control plane** — Docker Compose local: Airflow + metadata Postgres. O Airflow orquestra o ingest local e dispara o Fargate.
-3. **Ingest** — Hunter Python local grava Bronze imutável + `_ingest.json` no S3. Sem scrape no Fargate no MVP.
-4. **Execution + lake** — Fargate on-demand roda Silver Python, dbt Core + DuckDB, qualidade e publish Gold no S3. O SPA lê o último JSON publicado.
+1. **Product runtime** — SPA React existente com persistência local. SAM Lambda + DynamoDB congelados continuam opcionais e locais. Hosting, Cognito e API remota ficam fora do plano ativo.
+2. **Control plane** — dono: `carscope-data`. Compose local + Dagster. Airflow não é o orquestrador de dados.
+3. **Ingest** — Hunter Python local no `carscope-data` grava Bronze em `LAKE_ROOT`. Sem scrape na nuvem no MVP.
+4. **Execution + lake** — Silver Python local, Iceberg, dbt Core + DuckDB, qualidade e publish Gold. A SPA depois lê o último JSON publicado por sync local.
 
-Preservar engines financeiros JS e Hunter Python. Não adicionar Spark, Iceberg, Kafka, MinIO, MWAA, NAT Gateway ou ingest na nuvem por portfolio optics.
+Preservar engines financeiros JS. O Hunter Python vive no repo de dados. Não adicionar Spark, Kafka, Snowflake, MWAA ou NAT Gateway. Iceberg entra no MVP de dados.
 
 ---
 
 ## Escopo recomendado do MVP (Phase 1)
 
-**Dentro:** Orçamento, Garagem, Cenários, Central de Decisão, Análise, Metas; localStorage; API remota com **payload parity**; static hosting; README; testes no CI; backup v3.
+**Dentro:** Orçamento, Garagem, Cenários, Central de Decisão, Análise, Metas; localStorage; README; testes no CI; backup v3; import do Hunter `:8765` até o Gold existir.
 
-**Identity:** o **alvo** SaaS é Cognito + `USER#${sub}`. O **fallback shippable** é demo público localStorage-first (produto atual) se as contas forem adiadas.
+**Fora do plano ativo:** static hosting, Cognito, API remota, Webmotors do browser em produção, RDS, hunter always-on.
 
-**Fora:** Airflow/dbt, Webmotors do browser em produção, RDS, hunter always-on, ingest no Fargate.
+ADP / L0–L4 é prioridade 1 e vive no `carscope-data`.
 
 ---
 
@@ -39,112 +41,71 @@ Preservar engines financeiros JS e Hunter Python. Não adicionar Spark, Iceberg,
 | SPA | Manter React/Vite | O produto já funciona |
 | App DB | Blob DynamoDB por usuário | Casa com `loadAll`/`saveAll`; vigiar 400 KB |
 | App DB local | localStorage, não Postgres | Postgres não é usado pelo app |
-| Metadata Airflow | Postgres local no Compose | Exigido pelo Airflow; não é warehouse |
-| Auth | Cognito (alvo) | Authorizer do API Gateway |
-| Host do SPA | Cloudflare Pages ou GitHub Pages | Evitar custo desnecessário de CDN |
-| IaC do app | AWS SAM | Já presente |
-| IaC de dados | Terraform | S3, ECR, ECS, IAM, logs |
-| Orquestrador DE | Airflow local | Control plane barato; DAGs portáveis |
-| Processamento DE | Fargate on-demand | Execução cloud sem services ociosos |
-| Lake | S3 `us-east-1` | Bronze durável e replay |
-| Transform | dbt Core + DuckDB in-task + Parquet | Testes, lineage, formato aberto |
-| Ingest | `scripts/webmotors` local existente | Não reescrever o Hunter; não scrapear da AWS no MVP |
-| Market API | JSON publicado no S3 | App independente do Compose |
-| Secrets | `.env` local para Webmotors; IAM roles no Fargate | Processamento não deve carregar cookies de ingest |
+| Auth | Cognito adiado | Fora do plano ativo |
+| Host do SPA | Hosting adiado | Fora do plano ativo |
+| IaC do app | AWS SAM congelado | API pessoal opcional; só local |
+| IaC de dados | Terraform depois | Migração AWS vem depois do local-first |
+| Orquestrador DE | Dagster no `carscope-data` | Substitui Airflow |
+| Processamento DE | Python / dbt / DuckDB locais | Local-first; Fargate não é o primeiro incremento |
+| Lake | `LAKE_ROOT` espelhando prefixos S3 | Local agora; S3 depois sem mudar o layout |
+| Transform | dbt Core + DuckDB + Iceberg | Iceberg entra no MVP de dados |
+| Ingest | Hunter no `carscope-data` | Não reescrever o Hunter; não scrapear da AWS no MVP |
+| Market API | JSON Gold publicado | App independente do Compose depois do L3 |
+| Secrets | `.env` local para Webmotors | Processamento não deve carregar cookies de ingest |
 
 ---
 
 ## Roadmap de Data Engineering
 
-A Phase 1 da aplicação ainda pode ir ao ar sem Airflow. A trilha DE abaixo é o caminho crítico de portfólio depois (ou ao lado) de um SPA utilizável.
+A ADP é prioridade 1. DE-1…DE-4 são substituídos por L0–L4 no [`carscope-data`](https://github.com/o-eduardo/carscope-data). Esta app não implementa o lake.
 
 ```mermaid
 flowchart LR
-  P1[Phase1UsableApp]
-  DE1[DE1BronzeOnS3]
-  DE2[DE2LocalAirflow]
-  DE3[DE3FargateDbtGold]
-  DE4[DE4ReplayAndQuality]
+  L0[L0Foundation]
+  L1[L1Bronze]
+  L2[L2SilverIceberg]
+  L3[L3DbtGold]
+  L4[L4ReplayQuality]
   P3[Phase3AMI]
-  P1 --> DE1 --> DE2 --> DE3 --> DE4 --> P3
+  L0 --> L1 --> L2 --> L3 --> L4 --> P3
 ```
 
-### DE-1 — Bronze no S3 (MVP)
+| Incremento | Dono | Status |
+|-----------|-------|--------|
+| L0 fundação, `LAKE_ROOT`, Dagster vazio, Compose, fixtures sintéticas | `carscope-data` | Implemented no repo de dados depois do L0 |
+| L1 Bronze + `_ingest.json` + Soda | `carscope-data` | Planned |
+| L2 Silver Iceberg + catálogo local | `carscope-data` | Planned |
+| L3 dbt, SCD2, publish `opportunities_latest.json` | `carscope-data` | Planned |
+| L4 replay, Elementary, SLOs, relatório de qualidade | `carscope-data` | Planned |
+| Consume da SPA no Gold publicado | esta app | Planned depois do L3; até lá o import continua em `:8765` |
 
-**Depende de:** client Hunter existente; credenciais AWS; bucket via Terraform ou bootstrap documentado.
+Até o Gold existir, o import da garagem continua pelo bundle do Hunter em `:8765`. Rating JS×Python permanece sinalizado até o Gold publicar o rating.
 
-| Trabalho | Critério de conclusão |
-|------|---------------------|
-| JSON raw de page/listing + `_ingest.json` | Rodar o hunt de novo escreve prefixo `run_id` novo; prefixos anteriores permanecem |
-| Redação de secrets | Sem cookie/token em objetos ou logs |
-| Metadata de falha de auth | 401/403 grava `ingest_status=failed`; sem publish Gold |
-
-### DE-2 — Orquestração local (MVP)
-
-**Depende de:** DE-1.
-
-| Trabalho | Critério de conclusão |
-|------|---------------------|
-| Compose: Airflow + volume Postgres | Recriar containers mantém histórico de DAG |
-| DAG de hunt | Runs manuais e agendadas enquanto o laptop está ligado |
-| `catchup=False` no hunt | Um dia perdido não enfileira backlog de scrape |
-| Logs estruturados | `run_id`, `http_status`, `auth_state` presentes |
-
-### DE-3 — Processamento Fargate, dbt, Gold (MVP)
-
-**Depende de:** contrato Bronze de DE-1; imagem ECR; task role IAM.
-
-| Trabalho | Critério de conclusão |
-|------|---------------------|
-| Airflow `EcsRunTaskOperator` | Task de processamento recebe `run_id` e prefixo Bronze; exit code falha o DAG |
-| Silver Python + rejects | Received vs processed vs rejected registrados em `_process.json` |
-| dbt staging/int/marts + testes | Falha de unicidade bloqueia publish |
-| Gold `opportunities_latest.json` | SPA consegue GET do último snapshot bem-sucedido |
-| Fact de observation + dim de config | Segundo hunt insere observation nova; config id não é SKU |
-
-### DE-4 — Replay, indicadores de qualidade, CI (gate de portfólio do MVP)
-
-**Depende de:** DE-3.
-
-| Trabalho | Critério de conclusão |
-|------|---------------------|
-| DAG `carscope_replay` | Reconstrói Silver/Gold a partir de um `run_id` Bronze armazenado **sem chamada à Webmotors** |
-| Replay idempotente | O mesmo lote não duplica linhas de observation |
-| Quality report | Rejection rate, duplicate rate, freshness, duration, success/fail |
-| Replay de fixture no CI | Fixture Bronze sanitizada reconstrói Gold no CI sem rede para a Webmotors |
-| Terraform + pin de imagem | Task definition usa git SHA; lake/IAM/ECR declarados como código |
-
-**O MVP DE está pronto** quando os critérios DE-1–DE-4 passam, inclusive uma demonstração documentada de replay.
-
-### Capacidades avançadas de portfólio (depois do MVP)
+### Capacidades avançadas de portfólio (depois do MVP de dados)
 
 | Capacidade | Quando se justifica |
 |------------|----------------|
 | Marts AMI + SPA J7 | Existem vários lotes de observation |
 | Preços reais IPCA | Seed público disponível |
-| Athena + Glue Catalog | Operator precisa de SQL sobre Parquet sem CLI DuckDB |
-| Great Expectations | Contratos dbt + Python deixam um gap real |
-| Iceberg | Writers concorrentes ou time-travel tornam-se reais |
-| Orquestração hosted na cloud | Control plane do laptop deixa de ser aceitável |
-| Ingest no Fargate | ToS, auth, bloqueio de IP, credenciais e ops validados |
+| Migração S3 / AWS | O lake local-first deixa de bastar |
 | Fontes extras de listing | Webmotors insuficiente ou bloqueada |
 | Spark | Volume **medido**, não antecipado |
 
 ---
 
-## Fases de produto (intenção inalterada)
+## Fases de produto
 
-### Phase 1 — MVP de produto utilizável
+### Phase 1 — Aplicação local
 
-**Objetivo:** um estranho consegue planejar uma compra numa URL pública sem o processo Hunter.
+**Objetivo:** o comprador completa a jornada principal na máquina do autor. Hosting, Cognito e API remota ficam fora do plano ativo.
 
-Higiene, git/CI, freeze dos engines, parity da Lambda, hosting, Cognito opcional. A plataforma de dados **não** é exigida nesta fase.
+Higiene, git/CI, freeze dos engines, persistência local. A ADP já é prioridade 1 no `carscope-data`.
 
 ### Phase 2 — Automotive Data Platform
 
-Equivale a DE-1 até DE-4: snapshot publicado, hunt local, Bronze no S3, Gold Fargate/dbt, observations, identity de configuration, replay.
+Equivale a L0–L4 no `carscope-data`: lake local, Dagster, Iceberg, dbt/publish Gold, observations, identity de configuration, replay.
 
-**Riscos:** bloqueio/ToS Webmotors; expiração de cookie; drift de rating duplo; overbuilding Airflow antes do Bronze existir; custo de request S3 por objetos minúsculos; downtime do scheduler no laptop.
+**Riscos:** bloqueio/ToS Webmotors; expiração de cookie; drift de rating duplo; overbuilding de orquestração antes do Bronze existir; downtime do scheduler no laptop.
 
 ### Phase 3 — Market Intelligence (descriptive)
 
@@ -161,45 +122,38 @@ Estudos de associação, fontes extras, FIPE licenciada — não UI causal para 
 ```mermaid
 flowchart TB
   engines[JSEnginesAndTests]
-  host[StaticHosting]
-  bronze[BronzeOnS3]
-  airflow[LocalAirflow]
-  fargate[FargateDbtGold]
-  replay[BronzeReplay]
+  l0[L0Foundation]
+  bronze[L1Bronze]
+  silver[L2SilverIceberg]
+  gold[L3DbtGold]
+  replay[L4Replay]
   spaM[SPAMarketGET]
   ami[AMISeriesJSON]
-  engines --> host
-  bronze --> airflow --> fargate --> replay --> spaM
+  engines --> spaM
+  l0 --> bronze --> silver --> gold --> replay --> spaM
   replay --> ami
-  host --> spaM
 ```
 
-- Publish da Phase 2 **não** depende de Cognito.
-- Cognito **não** depende de Airflow.
+- Publish Gold **não** depende de Cognito nem de hosting.
 - Replay depende de contratos Bronze, não de um Hunter vivo.
-- Processamento Fargate depende de Bronze no S3; não depende da disponibilidade da Webmotors.
+- Processamento local depende de Bronze em `LAKE_ROOT`; não depende da disponibilidade da Webmotors.
 
 ---
 
 ## Prioridades (ordem pronta para implementação)
 
-1. Git + README de produto + CI nos testes existentes.
-2. Corrigir defaults da Lambda / remote parity (defeito).
-3. Deploy do SPA (localStorage) — **primeiro produto público utilizável**.
-4. Isolamento Cognito **ou** adiar explicitamente (aprovação Q1).
-5. Writer Bronze para S3 (ainda sem Airflow).
-6. Compose + DAG de hunt no Airflow.
-7. Publish Gold Fargate/dbt + GET no SPA.
-8. `fct_listing_observation` + `dim_vehicle_configuration`.
-9. DAG de replay + quality report + replay de fixture no CI.
-10. Gold AMI + SPA J7 (Phase 3).
-11. Só então: research opcional e orquestração hosted na cloud.
+1. L0–L4 no `carscope-data` (ADP primeiro).
+2. Manter esta app local: README, CI `web`, engines, import `:8765` até o Gold existir.
+3. Depois do L3: consume da SPA no JSON Gold publicado.
+4. Gold AMI + SPA J7 (Phase 3).
+5. Hosting, Cognito e API remota ficam fora do plano ativo.
+6. Só então: research opcional e migração AWS.
 
 ---
 
 ## ADR candidates
 
-São **candidatos** a escrever como `docs/adr/NNNN.md` quando a implementação começar. Não são ADRs aprovados até assinatura.
+São **candidatos** a escrever como `docs/adr/NNNN.md` quando a implementação começar. Não são ADRs aprovados até assinatura. Os ADRs de dados aceitos em 2026-12-30 vivem no [`carscope-data`](https://github.com/o-eduardo/carscope-data/tree/main/docs/adr).
 
 | ID | Título | Recomendação padrão | Alternativas |
 |----|--------|------------------------|--------------|

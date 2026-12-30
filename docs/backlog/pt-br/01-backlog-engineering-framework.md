@@ -43,7 +43,7 @@ Dois gates permanecem separados:
 
 ## 2. Princípios
 
-1. **Specs primeiro.** `02`–`07` em inglês e ADRs assinados vencem notas de trabalho e preferência do agente de código.
+1. **Specs primeiro.** `01`/`02`/`03`/`05` em inglês neste repo, specs de dados no `carscope-data` e ADRs assinados vencem notas de trabalho e preferência do agente de código.
 2. **Sem decisões silenciosas.** Se uma escolha material falta, a issue não está READY, e um agente em execução para.
 3. **Contratos acima de heroísmo.** Trabalho da plataforma de dados é fatiado nas fronteiras Bronze, Silver, dbt/qualidade, publish, replay e consume.
 4. **Verificável de forma independente.** Toda issue de implementação tem resultado passa/falha que não exige terminar o próximo épico.
@@ -87,7 +87,7 @@ Uma issue tem o tamanho certo quando:
 
 ### 4.2 Divida uma issue quando
 
-- Ela cruza dois planos donos de escrita (Bronze do Hunter vs Silver no Fargate vs consume da SPA).
+- Ela cruza dois planos donos de escrita (trabalho ADP no `carscope-data` vs consume da SPA).
 - Ela mistura decisão/spike com implementação de produção.
 - Ela contém dois grupos de aceite que podem ir a produção de forma independente.
 - Ela exige hunt Webmotors ao vivo e prova de parser só com fixture.
@@ -111,12 +111,9 @@ Cada issue de implementação nomeia um plano dono primário:
 | Domínio | Lares típicos de módulo hoje / planejado |
 |--------|--------------------------------------|
 | AP | `src/`, `infra/lambda/`, `infra/template.yaml` |
-| ADP ingest | `scripts/webmotors/` |
-| ADP orquestração | `orchestration/` |
-| ADP processamento | `processing/` |
-| ADP analytics | `analytics/dbt/` |
-| ADP/plataforma infra | `infra/terraform/` |
 | Docs / ADR | `docs/` |
+
+Ingest, orquestração, processamento, analytics e Terraform de dados vivem no [`carscope-data`](https://github.com/o-eduardo/carscope-data). Issues ADP não nascem neste repositório.
 
 Issues cross-domain só são permitidas para um handoff fino de contrato, por exemplo “SPA lê `opportunities_latest.json`”. Elas ainda nomeiam um dono primário.
 
@@ -138,7 +135,7 @@ Para a Automotive Data Platform, preserve esta ordem de fatias verificáveis de 
 
 Cada fatia pode usar fixtures. Uma issue de demo posterior pode costurar um happy path. A issue de costura não deve ser a primeira implementação dos contratos.
 
-Fatias da Application Platform ficam mais perto das jornadas J1–J5, porque esses engines já existem. Prefira fatias de defeito e hosting a reescrever abas.
+Fatias da Application Platform ficam mais perto das jornadas J1–J5, porque esses engines já existem. Prefira fatias de defeito a reescrever abas. Hosting fica fora do plano ativo.
 
 ### 4.6 Dependências
 
@@ -329,10 +326,10 @@ Mantenha um valor por eixo.
 | Eixo | Valores | Por quê |
 |------|--------|-----|
 | Tipo | `epic`, `feature`, `implementation`, `task`, `bug`, `spike`, `adr` | Execução vs pai |
-| Domínio | `ap`, `adp`, `ami`, `platform`, `docs` | Ownership |
+| Domínio | `ap`, `platform`, `docs` | Ownership neste repo |
 | Prontidão / ciclo | `draft`, `needs-refinement`, `blocked`, `ready`, `in-progress`, `in-review`, `done` | Seleção do gerente |
 | Prioridade | `p0`, `p1`, `p2`, `p3` | Ordem entre issues READY |
-| Milestone | `phase-1-app`, `phase-2-adp`, `phase-3-ami`, `phase-4-research` | Alinhamento ao roadmap |
+| Milestone | `phase-1-app`, `gold-consume`, `phase-3-ami`, `phase-4-research` | Alinhamento da app depois da ADP |
 | Portfólio | `portfolio-demo` só quando a issue produz evidência de entrevista | Opcional |
 
 **Não** acrescente também labels sobrepostos como `enhancement`, `chore`, `data`, `backend`, `frontend`, `ready-for-dev`. Domínio mais tipo basta.
@@ -350,7 +347,7 @@ Dependências vivem no corpo da issue e, depois, em links de issue do GitHub. N�
 | `p2` | Requisito Should do milestone atual |
 | `p3` | Could / depois |
 
-A ordem do roadmap em `05` continua o default: SPA hospedada usável antes de Airflow; Bronze antes de Fargate; replay antes de AMI.
+A ordem default: L0–L4 no `carscope-data` primeiro; consume do Gold e UI desta app depois do contrato publicado. Hosting e Cognito continuam adiados.
 
 ### 9.3 Forma sugerida do primeiro backlog, não issues
 
@@ -358,9 +355,9 @@ Quando a criação de issues for autorizada, reescreva os packs A–O do roadmap
 
 Audite o `main` atual primeiro: git/README/CI do Pack A estão em grande parte feitos.
 
-Candidatos da Phase 1 depois dessa auditoria: paridade da Lambda, hosting da SPA depois de Q3, identidade opcional depois de Q1.
+Candidatos neste repo depois da separação: manter o import `:8765` saudável; depois consume da SPA no JSON Gold sincronizado; sinalizar e eventualmente aposentar o proxy Vite da Webmotors.
 
-Candidatos da Phase 2: política de fixture, contrato Bronze, lake Terraform, Compose/Airflow, Silver/dbt/publish, marts de histórico, replay, consume da SPA.
+Issues de Bronze, Dagster, Iceberg, dbt, replay e AMI ficam no `carscope-data`. Hosting, Cognito e paridade da Lambda não são o primeiro backlog ativo.
 
 ### 9.4 Consulta de seleção automática
 
@@ -383,7 +380,7 @@ Pais nunca são selecionados.
 
 - Branch a partir de `main`. Este framework não substitui [`CONTRIBUTING.md`](../../../CONTRIBUTING.md).
 - Uma issue de implementação mapeia para um pull request.
-- CI em `web` e `hunter` continua o gate atual de merge. Issues futuras de ADP devem estender o CI em tarefas técnicas próprias quando o replay de fixture existir.
+- O CI deste repo é o job `web`. O CI do Hunter vive no `carscope-data`.
 - Status de capacidade nos docs permanece Implemented / Planned / Proposed.
 
 ---
@@ -395,9 +392,7 @@ Estas continuam decisões do owner ou de fase posterior. O framework as registra
 - Q1, Q3, Q8
 - Mínimo de n de AMI
 - Mapeamento combustível/motor/powertrain
-- Divisão Silver Python vs dbt no primeiro incremento
-- Tarefas Fargate combinadas vs split no primeiro incremento
-- Nomes de bucket e Gold public-read vs frente pelo host da SPA
-- Se fixtures sanitizadas podem ser commitadas
+- Caminho de consume do Gold depois do L3
+- Hosting, Cognito e API remota continuam fora do plano ativo
 
 Até essas decisões, issues dependentes ficam `BLOCKED` ou adotam um default documentado da spec onde `05` já fornece um.

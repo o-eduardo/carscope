@@ -38,7 +38,7 @@ Cada critério é **Obrigatório (M)** ou **Condicional (C)**. Critérios condic
 
 **Exigido:** uma frase declarando o resultado de negócio ou técnico.
 
-**Suficiente:** nomeia o resultado de usuário, operador ou sistema e o ID de capacidade se existir (`FR-*`, `NFR-*`, `BR-*`, DE-1…DE-4).
+**Suficiente:** nomeia o resultado de usuário, operador ou sistema e o ID de capacidade se existir (`FR-*`, `NFR-*`, `BR-*`). Incrementos ADP L0–L4 pertencem ao `carscope-data`.
 
 **Insuficiente:** “melhorar pipeline”, “trabalhar em dados”, “implementar arquitetura”.
 
@@ -80,7 +80,7 @@ Cada critério é **Obrigatório (M)** ou **Condicional (C)**. Critérios condic
 
 **Exigido:** runtime, linguagem/lar de módulo, contratos, segurança e restrições de custo que amarram esta issue.
 
-**Suficiente:** cita o plano de arquitetura e as restrições que o agente de código não deve violar. Nomeia o ambiente de execução quando relevante: fixture local, S3 local, Compose ou Fargate.
+**Suficiente:** cita o plano de arquitetura e as restrições que o agente de código não deve violar. Nomeia o ambiente de execução quando relevante: app local, API SAM congelada, ou consume do Gold publicado.
 
 **Insuficiente:** “usar boas práticas”, ou silêncio sobre segredos, caminhos do lake ou tecnologias proibidas quando a issue toca ADP ou infra.
 
@@ -176,7 +176,7 @@ Cada critério é **Obrigatório (M)** ou **Condicional (C)**. Critérios condic
 
 **Suficiente:** um agente de código consegue terminá-la sem desenhar um plano vizinho. As regras de split do framework são respeitadas.
 
-**Insuficiente:** ingest + Fargate + SPA misturados; decisão + implementação misturadas; “implementar DE-3”.
+**Insuficiente:** trabalho de lake ADP + consume da SPA misturados; decisão + implementação misturadas; “implementar L3”.
 
 **Checagem da IA:** se dois grupos de aceite puderem ir a produção de forma independente, a issue é ampla demais.
 
@@ -204,7 +204,7 @@ Marque `NEEDS_REFINEMENT` se o bloqueio for só redação incompleta: fora de es
 - Modelo de identidade, alvo de hosting, modelo de persistência
 - Grão, chaves de identidade, estados de observação, semântica de ask/venda
 - Versões de contrato e mudanças breaking de campo
-- Plano de runtime: ingest local vs processamento Fargate
+- Plano de runtime: esta app vs trabalho ADP no `carscope-data`
 - Caminho de consume Gold público vs privado
 - Política de publicação de fixture
 - Qualquer serviço cloud novo ou recurso de custo ocioso

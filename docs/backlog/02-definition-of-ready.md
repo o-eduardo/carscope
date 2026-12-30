@@ -36,7 +36,7 @@ Each criterion is **Mandatory (M)** or **Conditional (C)**. Conditional criteria
 
 **Required:** one sentence stating the business or technical outcome.
 
-**Sufficient:** names the user, operator, or system outcome and the capability ID if one exists (`FR-*`, `NFR-*`, `BR-*`, DE-1…DE-4).
+**Sufficient:** names the user, operator, or system outcome and the capability ID if one exists (`FR-*`, `NFR-*`, `BR-*`). ADP increments L0–L4 belong in `carscope-data`.
 
 **Insufficient:** “improve pipeline”, “work on data”, “implement architecture”.
 
@@ -78,7 +78,7 @@ Each criterion is **Mandatory (M)** or **Conditional (C)**. Conditional criteria
 
 **Required:** runtime, language/module home, contracts, security, and cost constraints that bind this issue.
 
-**Sufficient:** cites the architecture plane and the constraints the coding agent must not violate. Names the execution environment when relevant: local fixture, local S3, Compose, or Fargate.
+**Sufficient:** cites the architecture plane and the constraints the coding agent must not violate. Names the execution environment when relevant: local app, frozen SAM API, or consume of published Gold.
 
 **Insufficient:** “use best practices”, or silence on secrets, lake paths, or forbidden technologies when the issue touches ADP or infra.
 
@@ -174,7 +174,7 @@ Each criterion is **Mandatory (M)** or **Conditional (C)**. Conditional criteria
 
 **Sufficient:** a coding agent can finish it without designing a neighboring plane. Split rules in the framework are respected.
 
-**Insufficient:** mixed ingest + Fargate + SPA; mixed decision + implementation; “implement DE-3”.
+**Insufficient:** mixed ADP lake work + SPA consume; mixed decision + implementation; “implement L3”.
 
 **AI check:** if two acceptance groups could ship independently, the issue is too broad.
 
@@ -202,7 +202,7 @@ Mark `NEEDS_REFINEMENT` if the blocker is only incomplete writing: missing out-o
 - Identity model, hosting target, persistence model
 - Grain, identity keys, observation states, sold/ask semantics
 - Contract versions and breaking field changes
-- Runtime plane: local ingest vs Fargate processing
+- Runtime plane: this app vs ADP work in `carscope-data`
 - Public vs private Gold consume path
 - Fixture publication policy
 - Any new cloud service or idle-cost resource

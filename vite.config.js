@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => {
         ],
       },
       proxy: {
+        // Flagged: conflicts with "the app never calls Webmotors". Retire when Gold exists.
         '/api/webmotors': {
           target: 'https://www.webmotors.com.br',
           changeOrigin: true,

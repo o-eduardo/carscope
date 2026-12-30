@@ -41,7 +41,7 @@ Two gates stay separate:
 
 ## 2. Principles
 
-1. **Specs first.** English `02`–`07` and signed ADRs beat working notes and coding-agent preference.
+1. **Specs first.** English `01`/`02`/`03`/`05` in this repo, data specs in `carscope-data`, and signed ADRs beat working notes and coding-agent preference.
 2. **No silent decisions.** If a material choice is missing, the issue is not READY, and a running agent stops.
 3. **Contracts over heroics.** Data-platform work is sliced at Bronze, Silver, dbt/quality, publish, replay, and consume boundaries.
 4. **Independently verifiable.** Every implementation issue has a pass/fail result that does not require finishing the next epic.
@@ -85,7 +85,7 @@ Do **not** size issues by hours or story points. Size them by cohesive outcome a
 
 ### 4.2 Split an issue when
 
-- It crosses two write-owning planes (Hunter Bronze vs Fargate Silver vs SPA consume).
+- It crosses two write-owning planes (ADP work in `carscope-data` vs SPA consume).
 - It mixes a decision/spike with production implementation.
 - It contains two independently shippable acceptance groups.
 - It requires both a live Webmotors hunt and a fixture-only parser proof.
@@ -109,12 +109,9 @@ Each implementation issue names one primary owner plane:
 | Domain | Typical module homes today / planned |
 |--------|--------------------------------------|
 | AP | `src/`, `infra/lambda/`, `infra/template.yaml` |
-| ADP ingest | `scripts/webmotors/` |
-| ADP orchestration | `orchestration/` |
-| ADP processing | `processing/` |
-| ADP analytics | `analytics/dbt/` |
-| ADP/platform infra | `infra/terraform/` |
 | Docs / ADR | `docs/` |
+
+ADP ingest, orchestration, processing, analytics, and data Terraform live in [`carscope-data`](https://github.com/o-eduardo/carscope-data). ADP issues are not opened in this repository.
 
 Cross-domain issues are allowed only for a thin contract handoff, for example “SPA reads `opportunities_latest.json`”. They still name one primary owner.
 
@@ -136,7 +133,7 @@ For the Automotive Data Platform, preserve this order of independently verifiabl
 
 Each slice may use fixtures. A later demo issue may stitch a happy path. The stitch issue must not be the first implementation of the contracts.
 
-Application Platform slices stay closer to journeys J1–J5, because those engines already exist. Prefer defect and hosting slices over rewriting tabs.
+Application Platform slices stay closer to journeys J1–J5, because those engines already exist. Prefer defect slices over rewriting tabs. Hosting is out of the active plan.
 
 ### 4.6 Dependencies
 
@@ -327,10 +324,10 @@ Keep one value per axis.
 | Axis | Values | Why |
 |------|--------|-----|
 | Type | `epic`, `feature`, `implementation`, `task`, `bug`, `spike`, `adr` | Execution vs parent |
-| Domain | `ap`, `adp`, `ami`, `platform`, `docs` | Ownership |
+| Domain | `ap`, `platform`, `docs` | Ownership in this repo |
 | Readiness / lifecycle | `draft`, `needs-refinement`, `blocked`, `ready`, `in-progress`, `in-review`, `done` | Manager selection |
 | Priority | `p0`, `p1`, `p2`, `p3` | Order among READY issues |
-| Milestone | `phase-1-app`, `phase-2-adp`, `phase-3-ami`, `phase-4-research` | Roadmap alignment |
+| Milestone | `phase-1-app`, `gold-consume`, `phase-3-ami`, `phase-4-research` | App alignment after ADP |
 | Portfolio | `portfolio-demo` only when the issue produces interview evidence | Optional |
 
 Do **not** also add overlapping labels such as `enhancement`, `chore`, `data`, `backend`, `frontend`, `ready-for-dev`. Domain plus type is enough.
@@ -348,7 +345,7 @@ Technical area, when needed, is the module home in Scope, not a second taxonomy.
 | `p2` | Should requirement in the current milestone |
 | `p3` | Could / later |
 
-Roadmap order in `05` remains the default: usable hosted SPA before Airflow; Bronze before Fargate; replay before AMI.
+Default order: ADP L0–L4 in `carscope-data` first; this app’s Gold consume and later UI work after the published contract exists. Hosting and Cognito stay deferred.
 
 ### 9.3 Suggested first backlog shape, not issues
 
@@ -356,9 +353,9 @@ When issue creation is authorized, rewrite roadmap packs A–O into epics and le
 
 Audit current `main` first: Pack A git/README/CI is largely done.
 
-Phase 1 candidates after that audit: Lambda parity, SPA hosting after Q3, optional identity after Q1.
+Candidates in this repo after the split: keep `:8765` import healthy; later SPA consume of synced Gold JSON; flag and eventually retire the Vite Webmotors proxy.
 
-Phase 2 candidates: fixture policy, Bronze contract, Terraform lake, Compose/Airflow, Silver/dbt/publish, history marts, replay, SPA consume.
+Bronze, Dagster, Iceberg, dbt, replay, and AMI issues belong in `carscope-data`. Hosting, Cognito, and Lambda parity are not the first active backlog.
 
 ### 9.4 Automated selection query
 
@@ -381,7 +378,7 @@ Parents are never selected.
 
 - Branch from `main`. This framework does not replace [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 - One implementation issue maps to one pull request.
-- CI on `web` and `hunter` remains the current merge gate. Future ADP issues must extend CI in their own technical tasks when fixture replay exists.
+- CI in this repo is the `web` job. Hunter CI lives in `carscope-data`.
 - Capability status in docs stays Implemented / Planned / Proposed.
 
 ---
@@ -394,8 +391,7 @@ These remain owner or later-phase decisions. The framework records them; it does
 - AMI n minimum
 - Fuel/engine/powertrain mapping
 - Silver Python vs dbt split for the first increment
-- Combined vs split Fargate tasks for the first increment
-- Bucket names and Gold public-read vs SPA-host fronting
-- Whether sanitized fixtures may be committed
+- Gold consume path after L3
+- Hosting, Cognito, and remote API remain out of the active plan
 
 Until those are decided, dependent issues stay `BLOCKED` or adopt a documented spec default where `05` already provides one.

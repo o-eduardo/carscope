@@ -92,19 +92,12 @@ Missing evidence is a Done failure even if the code appears to work.
 
 ### Automotive Data Platform
 
-- Ingest issues never write Gold `*_latest`.
-- Processing issues never call Webmotors and never receive ingest cookies.
-- Replay issues prove derived rebuild from Bronze only.
-- Failed quality gates leave previous `*_latest` untouched.
-- Observation replay replaces the batch; it does not duplicate facts.
-- `no_longer_observed` is never labeled sold.
-- Seller PII stays out of Gold intended for the SPA.
+Does not apply in this repository. ADP Done rules live in `carscope-data`.
 
 ### Infrastructure
 
-- No forbidden MVP idle-cost resources: NAT Gateway, MWAA, always-on Fargate, Secrets Manager for processing jobs.
-- Task definitions do not use floating `latest` tags.
-- IAM matches the plane: ingest, Airflow operator, Fargate task, public Gold read.
+- Frozen SAM/DynamoDB stays optional and local.
+- Do not add hosting, Cognito, or public Gold exposure unless an issue authorizes it.
 
 ---
 

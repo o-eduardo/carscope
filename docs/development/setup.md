@@ -3,8 +3,8 @@
 ## Prerequisites
 
 - Node.js 20+
-- Python 3.9+ for Car Hunter
-- Optional: AWS SAM CLI, only if exercising the existing personal API
+- Optional: AWS SAM CLI, only if exercising the frozen personal API
+- Optional: the Hunter operator from [`carscope-data`](https://github.com/o-eduardo/carscope-data) on port `8765`, if importing opportunities
 
 ## Application
 
@@ -24,24 +24,16 @@ npm test
 npm run build
 ```
 
-## Car Hunter (local)
+## Hunter operator (other repository)
+
+The Python Hunter, UI, and `:8765` API moved to `carscope-data`. From that repo:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r scripts/requirements.txt
-python scripts/run_car_hunter_report.py --dry-run
+python scripts/car_hunter_app.py --api-only
 ```
 
-The committed lane catalog is synthetic. Put Webmotors cookie or token values in `.env` only when a live hunt is required. Never commit `.env`, `results/`, or `scripts/samples/*.json`.
-
-Hunter unit tests:
-
-```bash
-cd scripts
-python -m unittest webmotors.test_import_contract webmotors.test_rating_soft webmotors.test_search_health webmotors.test_triage_leilao
-```
+The Vite proxy `/api/car-hunter` still forwards to `http://127.0.0.1:8765` until Gold publish exists.
 
 ## What is not required yet
 
-Airflow, dbt, Docker Compose, Terraform, and S3 are planned. They are not part of current setup.
+Gold sync, hosting, Cognito, and the data-platform Compose stack are not part of this app setup. Compose and Dagster belong to `carscope-data`.
