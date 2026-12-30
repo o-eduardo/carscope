@@ -166,6 +166,7 @@ Specification principles:
 - Keep Implementation Guidance shorter than the requirements.
 - Classify every open question.
 - Record spec defaults as constraints when the issue adopts them, and note that the ADR is unsigned.
+- Write issue titles and bodies in **pt-BR**. Keep spec IDs, file paths, commands, contract field names, and readiness tokens unchanged.
 
 Current `.github/ISSUE_TEMPLATE/*.yml` files are too thin for this workflow. Replacing them is a later repository task, not part of this methodology phase.
 

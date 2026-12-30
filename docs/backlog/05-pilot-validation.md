@@ -1,6 +1,7 @@
 # Pilot validation — Bronze batch to validated analytical outputs
 
 **Status:** hypothetical exercise. No GitHub Issues. No code.  
+**Issue language:** the example titles and bodies below are in pt-BR, matching the review rule.  
 **Capability:** process an existing complete S3 Bronze batch into validated Silver/Gold analytical outputs, without calling Webmotors.  
 **Purpose:** test whether the framework is specific enough for an AI coding agent.
 
@@ -37,57 +38,57 @@ First increment runtime: architecture allows a local processing image against S3
 The following draft is intentionally incomplete. It is what a weak issue looks like.
 
 ```markdown
-# Process Bronze batch
+# Processar lote Bronze
 
-## 1. Issue Type
-Implementation
+## 1. Tipo da issue
+Implementação
 
-## 2. Epic / Domain
+## 2. Épico / Domínio
 ADP
 
-## 3. Objective
-Process Bronze data into Gold.
+## 3. Objetivo
+Processar dados Bronze em Gold.
 
-## 4. Business or Technical Context
-The architecture says we need a data platform.
+## 4. Contexto de negócio ou técnico
+A arquitetura diz que precisamos de uma plataforma de dados.
 
-## 5. Scope
-Implement processing.
+## 5. Escopo
+Implementar o processamento.
 
-## 6. Out of Scope
+## 6. Fora de escopo
 
-## 7. References
-See architecture docs.
+## 7. Referências
+Ver docs de arquitetura.
 
-## 8. Functional Requirements
-The pipeline should work.
+## 8. Requisitos funcionais
+O pipeline deve funcionar.
 
-## 9. Technical Requirements
-Use Python, dbt, DuckDB, and Fargate.
+## 9. Requisitos técnicos
+Usar Python, dbt, DuckDB e Fargate.
 
-## 10. Implementation Guidance
-Use best practices.
+## 10. Orientação de implementação
+Usar boas práticas.
 
-## 11. Acceptance Criteria
-Gold looks correct.
+## 11. Critérios de aceite
+O Gold parece correto.
 
-## 12. Test Strategy
-Test the pipeline.
+## 12. Estratégia de teste
+Testar o pipeline.
 
-## 13. Dependencies
+## 13. Dependências
 
-## 14. Constraints
+## 14. Restrições
 
-## 15. Expected Evidence
+## 15. Evidência esperada
 PR
 
 ## 16. Definition of Done
-Done when implemented.
+Done quando implementado.
 
-## 17. Open Questions
-Agent can choose Silver split and whether to call Webmotors if Bronze is incomplete.
+## 17. Perguntas em aberto
+O agente pode escolher a divisão do Silver e se chama a Webmotors se o Bronze estiver incompleto.
 
-## 18. Readiness Status
+## 18. Status de prontidão
 READY
 ```
 
@@ -120,107 +121,107 @@ What would block even a well-written processing issue **today**:
 This is the issue a coding agent should receive **after** fixture policy, a sanitized complete Bronze fixture, and a processing/dbt skeleton exist. Until those predecessors are Done, the manager keeps it `BLOCKED`.
 
 ```markdown
-# Build Silver Parquet from a complete Bronze fixture
+# Gerar Parquet Silver a partir de uma fixture Bronze completa
 
-## 1. Issue Type
-Implementation
+## 1. Tipo da issue
+Implementação
 
-## 2. Epic / Domain
-Epic: ADP Bronze-batch processing · Domain: ADP
+## 2. Épico / Domínio
+Épico: Processamento de lote Bronze ADP · Domínio: ADP
 
-## 3. Objective
-Given one complete sanitized Bronze batch, produce typed Silver listing Parquet and reject files without calling Webmotors.
+## 3. Objetivo
+Dado um lote Bronze completo e sanitizado, produzir Parquet Silver tipado de anúncios e arquivos de rejeição, sem chamar a Webmotors.
 
-## 4. Business or Technical Context
-Hunter today writes dated triage reports under gitignored `results/`. Those files are not Bronze. Target architecture stores immutable Bronze JSON plus `_ingest.json` on S3. Downstream processing must rebuild Silver from that Bronze contract. This issue implements the first parse step only.
+## 4. Contexto de negócio ou técnico
+O Hunter hoje grava reports datados de triagem em `results/`, que está no gitignore. Esses arquivos não são Bronze. A arquitetura alvo guarda JSON Bronze imutável mais `_ingest.json` no S3. O processamento downstream deve reconstruir o Silver a partir desse contrato Bronze. Esta issue implementa só o primeiro passo de parse.
 
-## 5. Scope
-- Add a Python Silver job under `processing/` that reads a declared Bronze prefix or local fixture mirror.
-- Validate `_ingest.json` per data architecture §3.1 and §5.2.
-- Write Silver Parquet for accepted listings and reject files for parse failures.
-- Write `_process.json` with received / processed / rejected counts, `run_id`, and `payload_hash` checks.
-- Add unit/contract tests using the sanitized fixture.
+## 5. Escopo
+- Adicionar um job Python Silver em `processing/` que leia um prefixo Bronze declarado ou um espelho local da fixture.
+- Validar `_ingest.json` conforme a arquitetura de dados §3.1 e §5.2.
+- Gravar Parquet Silver para anúncios aceitos e arquivos de rejeição para falhas de parse.
+- Gravar `_process.json` com contagens de recebidos / processados / rejeitados, `run_id` e checagens de `payload_hash`.
+- Adicionar testes unitários/de contrato usando a fixture sanitizada.
 
-## 6. Out of Scope
-- Live Webmotors calls, cookies, or Hunter changes
-- dbt models, Gold publish, Airflow DAGs, Terraform, Fargate task definitions
-- `vehicle_config_id` hashing, observation facts, AMI marts
-- SPA consume
-- Changing rating rules
+## 6. Fora de escopo
+- Chamadas ao vivo à Webmotors, cookies ou mudanças no Hunter
+- Modelos dbt, publish Gold, DAGs Airflow, Terraform, task definitions Fargate
+- Hash de `vehicle_config_id`, fatos de observação, marts de AMI
+- Consumo pela SPA
+- Mudança de regras de rating
 
-## 7. References
-- `docs/brand-new-car-2.0/04-data-architecture.md` §3.1 Bronze, §3.2 Silver, §5.2 ingest→processing contract, §6 quality ownership
-- `docs/brand-new-car-2.0/03-technical-architecture.md` §3 runtime planes; processing must not receive Webmotors credentials
+## 7. Referências
+- `docs/brand-new-car-2.0/04-data-architecture.md` §3.1 Bronze, §3.2 Silver, §5.2 contrato ingestão→processamento, §6 dono da qualidade
+- `docs/brand-new-car-2.0/03-technical-architecture.md` §3 planos de runtime; o processamento não deve receber credenciais Webmotors
 - `docs/brand-new-car-2.0/02-prd.md` FR-ADP-02, FR-ADP-23, FR-ADP-24, NFR-SEC-SECRET
-- `scripts/webmotors/normalize.py` as the existing normalization source
-- Spec default: Python may write Silver Parquet; dbt owns later dedup/identity. ADR unsigned.
+- `scripts/webmotors/normalize.py` como fonte atual de normalização
+- Default da spec: Python pode gravar Parquet Silver; o dbt fica com dedup/identidade depois. ADR não assinado.
 
-## 8. Functional Requirements
-- FR-L-1: Refuse to process when `_ingest.json` is missing, `contract_version` is unsupported, or `ingest_status != complete`, unless an explicit override is recorded in `_process.json`.
-- FR-L-2: Emit one Silver row per successfully parsed `(run_id, listing_id)`.
-- FR-L-3: Failed required-field parses go to rejects with `reject_reason`, `payload_hash`, and `bronze_path`. They are counted, not dropped.
-- FR-L-4: Seller phone/name fields are not required in Silver outputs used later by Gold; this issue must not copy secrets from Bronze metadata.
+## 8. Requisitos funcionais
+- RF-L-1: Recusar o processamento quando `_ingest.json` estiver ausente, `contract_version` não for suportada ou `ingest_status != complete`, salvo override explícito registrado em `_process.json`.
+- RF-L-2: Emitir uma linha Silver por `(run_id, listing_id)` parseado com sucesso.
+- RF-L-3: Parses que falharem campo obrigatório vão para rejects com `reject_reason`, `payload_hash` e `bronze_path`. São contados, não descartados em silêncio.
+- RF-L-4: Telefone/nome de vendedor não são exigidos nas saídas Silver usadas depois pelo Gold; esta issue não deve copiar segredos dos metadados Bronze.
 
-## 9. Technical Requirements
-- Runtime for this issue: local processing against the sanitized fixture mirror. Fargate execution is a later issue.
-- Input: complete Bronze fixture with `_ingest.json`, page JSON, and listing JSON.
-- Output: Silver Parquet + rejects + `_process.json`.
-- Reuse `normalize.py` rather than inventing a second listing parser.
-- Fuel/engine extraction may pass through raw/normalized text fields already available; canonical `powertrain` mapping is out of scope until the mapping spike lands.
-- No network call to `webmotors.com.br`.
-- No credentials in code, fixtures, or logs.
+## 9. Requisitos técnicos
+- Runtime desta issue: processamento local contra o espelho da fixture sanitizada. Execução em Fargate fica para issue posterior.
+- Entrada: fixture Bronze completa com `_ingest.json`, JSON de página e JSON de anúncio.
+- Saída: Parquet Silver + rejects + `_process.json`.
+- Reutilizar `normalize.py` em vez de inventar um segundo parser de anúncio.
+- Extração de combustível/motor pode repassar campos de texto já disponíveis; o mapeamento canônico de `powertrain` fica fora de escopo até o spike de mapeamento.
+- Nenhuma chamada de rede a `webmotors.com.br`.
+- Nenhuma credencial em código, fixtures ou logs.
 
-## 10. Implementation Guidance
-- Keep the job in `processing/`.
-- Treat Bronze as read-only.
-- Prefer a small CLI that accepts input and output prefixes.
-- Do not create dbt models in this issue.
+## 10. Orientação de implementação
+- Manter o job em `processing/`.
+- Tratar Bronze como somente leitura.
+- Preferir uma CLI pequena que receba prefixos de entrada e saída.
+- Não criar modelos dbt nesta issue.
 
-## 11. Acceptance Criteria
-- AC-1: Given a complete fixture batch, the job exits 0 and writes Silver Parquet plus `_process.json`.
-- AC-2: `_process.json` received count equals fixture listing/page inputs as defined by the fixture README; processed + rejected equals received.
-- AC-3: A listing missing required identity is present in rejects and absent from accepted Silver.
-- AC-4: Given `ingest_status=failed`, the job exits non-zero and writes no Silver success outputs.
-- AC-5: Tests run with network disabled to Webmotors and without `WEBMOTORS_*` variables.
-- AC-6: Re-running the job on the same fixture replaces that batch’s Silver outputs and does not append a second copy.
+## 11. Critérios de aceite
+- CA-1: Dado um lote fixture completo, o job sai com código 0 e grava Parquet Silver mais `_process.json`.
+- CA-2: A contagem de recebidos em `_process.json` iguala as entradas de anúncio/página da fixture, conforme o README da fixture; processados + rejeitados iguala recebidos.
+- CA-3: Um anúncio sem identidade obrigatória aparece em rejects e não aparece no Silver aceito.
+- CA-4: Dado `ingest_status=failed`, o job sai com código diferente de zero e não grava saídas Silver de sucesso.
+- CA-5: Os testes rodam com rede para a Webmotors desabilitada e sem variáveis `WEBMOTORS_*`.
+- CA-6: Reexecutar o job na mesma fixture substitui as saídas Silver daquele lote e não acrescenta uma segunda cópia.
 
-## 12. Test Strategy
-- Unit tests for contract validation and reject routing.
-- One fixture-based integration test that writes to a temp directory.
-- Commands documented in the PR: Python test invocation plus the CLI invocation.
-- Existing `npm test` and Hunter unit tests must remain green.
-- CI must not need AWS or Webmotors secrets for this issue.
+## 12. Estratégia de teste
+- Testes unitários de validação de contrato e roteamento de reject.
+- Um teste de integração baseado na fixture, gravando em diretório temporário.
+- Comandos documentados no PR: invocação dos testes Python e da CLI.
+- `npm test` e os testes unitários do Hunter devem continuar verdes.
+- O CI não deve precisar de segredos AWS ou Webmotors nesta issue.
 
-## 13. Dependencies
-- Sequential: sanitized Bronze fixture policy and fixture land in git or CI artifacts.
-- Sequential: `processing/` skeleton exists.
-- Parallel-safe with: Terraform lake issue, as long as this issue uses the local fixture mirror.
-- Decision recorded here: first increment uses Python Silver Parquet as the later dbt source.
+## 13. Dependências
+- Sequencial: política de fixture Bronze sanitizada e a fixture entram no git ou em artefatos de CI.
+- Sequencial: o esqueleto de `processing/` existe.
+- Paralelo seguro com: issue do lake Terraform, desde que esta issue use o espelho local da fixture.
+- Decisão registrada aqui: o primeiro incremento usa Parquet Silver em Python como fonte posterior do dbt.
 
-## 14. Constraints
-- Only Hunter writes Bronze.
-- Processing never calls Webmotors and never reads ingest cookies.
-- Dated `results/achados-*` are not valid Bronze inputs for this issue.
-- Do not commit live samples, `reponse.json`, or seller contact data.
-- Do not introduce Spark, Glue, Great Expectations, or a shared DuckDB warehouse file.
+## 14. Restrições
+- Só o Hunter grava Bronze.
+- O processamento nunca chama a Webmotors e nunca lê cookies de ingestão.
+- `results/achados-*` datados não são entrada Bronze válida nesta issue.
+- Não commitar samples ao vivo, `reponse.json` ou dados de contato de vendedor.
+- Não introduzir Spark, Glue, Great Expectations ou arquivo DuckDB compartilhado como warehouse.
 
-## 15. Expected Evidence
-- Files created/modified
-- Test commands and results
-- Sample `_process.json` with secrets removed
-- Acceptance matrix AC-1…AC-6
-- Statement that no Webmotors call occurred
-- Known limitations: configuration identity not built yet
+## 15. Evidência esperada
+- Arquivos criados/modificados
+- Comandos de teste e resultados
+- Amostra de `_process.json` sem segredos
+- Matriz de aceite CA-1…CA-6
+- Declaração de que nenhuma chamada à Webmotors ocorreu
+- Limitações conhecidas: identidade de configuração ainda não construída
 
 ## 16. Definition of Done
-Follow `docs/backlog/04-definition-of-done.md`.
-Issue-specific: fixture replay of this Silver job is documented; dbt/Gold remain Planned.
+Seguir `docs/backlog/04-definition-of-done.md`.
+Específico da issue: o replay da fixture deste job Silver está documentado; dbt/Gold permanecem Planned.
 
-## 17. Open Questions
-none
+## 17. Perguntas em aberto
+nenhuma
 
-## 18. Readiness Status
-BLOCKED — predecessors missing on current `main`: sanitized fixture, processing skeleton. Specification itself is otherwise sufficient.
+## 18. Status de prontidão
+BLOCKED — predecessores ausentes no `main` atual: fixture sanitizada, esqueleto de processing. A especificação em si está suficiente.
 ```
 
 ### DoR evaluation of the refined issue
