@@ -1,226 +1,231 @@
-# Issue specification template
+# Template de especificação de issue
 
-Use this body for future GitHub Issues. Do not create those issues in this phase.
+Use este corpo nas futuras GitHub Issues. Não crie essas issues nesta fase.
 
-**Optimized for:** an AI coding agent that must implement without making product or architecture decisions.  
+**Idioma obrigatório:** título e todo o conteúdo da issue em **pt-BR**, para revisão humana. IDs de spec (`FR-*`, `NFR-*`, `BR-*`, `Q*`), caminhos de arquivo, comandos, nomes de contrato e tokens de status (`DRAFT`, `NEEDS_REFINEMENT`, `BLOCKED`, `READY`) permanecem como estão.
+
+**Otimizado para:** um agente de código que deve implementar sem tomar decisões de produto ou arquitetura.  
 **DoR:** [02-definition-of-ready.md](02-definition-of-ready.md)  
 **DoD:** [04-definition-of-done.md](04-definition-of-done.md)
 
-Copy from **Title** through **Readiness Status**. Keep headings stable so a manager agent can parse them.
+Copie de **Título** até **Status de prontidão**. Mantenha os títulos das seções estáveis para o agente gerente conseguir ler a issue.
+
+As specs de arquitetura em inglês continuam autoritativas. A issue pode citá-las; em divergência, o original em inglês vence. A redação da issue, porém, é em pt-BR.
 
 ---
 
 ## Template
 
 ```markdown
-# Title
-<!-- Mandatory. Imperative, specific, one outcome. Example: Write Bronze _ingest.json for a completed local hunt. -->
+# Título
+<!-- Obrigatório. Imperativo, específico, um único resultado. Exemplo: Gravar _ingest.json de Bronze para uma hunt local concluída. -->
 
-## 1. Issue Type
-<!-- Mandatory. One of: Epic | Feature | Implementation | Technical Task | Bug | Spike | Architecture Decision -->
+## 1. Tipo da issue
+<!-- Obrigatório. Um de: Épico | Feature | Implementação | Tarefa técnica | Bug | Spike | Decisão de arquitetura -->
 
-## 2. Epic / Domain
-<!-- Mandatory. Epic name plus domain: AP | ADP | AMI | Platform | Docs -->
+## 2. Épico / Domínio
+<!-- Obrigatório. Nome do épico e domínio: AP | ADP | AMI | Plataforma | Docs -->
 
-## 3. Objective
-<!-- Mandatory. One or two sentences. Outcome, not activity. -->
+## 3. Objetivo
+<!-- Obrigatório. Uma ou duas frases. Resultado, não atividade. -->
 
-## 4. Business or Technical Context
-<!-- Mandatory. Current state, why now, what fails if skipped. Label Implemented vs Planned honestly. -->
+## 4. Contexto de negócio ou técnico
+<!-- Obrigatório. Estado atual, por que agora, o que falha se for pulado. Marque Implemented vs Planned com honestidade. -->
 
-## 5. Scope
-<!-- Mandatory. In-scope deliverables. Name module homes when known: src/, scripts/, infra/, orchestration/, processing/, analytics/dbt/. -->
+## 5. Escopo
+<!-- Obrigatório. Entregáveis no escopo. Nomeie os diretórios quando souber: src/, scripts/, infra/, orchestration/, processing/, analytics/dbt/. -->
 
-## 6. Out of Scope
-<!-- Mandatory. Neighboring work the agent must not start. -->
+## 6. Fora de escopo
+<!-- Obrigatório. Trabalho vizinho que o agente não deve começar. -->
 
-## 7. References
-<!-- Mandatory. Precise links: spec file + section, contract, ADR or "spec default, ADR unsigned", code path. -->
+## 7. Referências
+<!-- Obrigatório. Links precisos: arquivo da spec + seção, contrato, ADR ou "default da spec, ADR não assinado", caminho de código. Prefira os originais em inglês em docs/brand-new-car-2.0/. -->
 
-## 8. Functional Requirements
-<!-- Conditional. Required when behavior or a contract changes. Numbered FR-local-1... Use N/A only for pure chores, with reason. -->
+## 8. Requisitos funcionais
+<!-- Condicional. Obrigatório quando comportamento ou contrato muda. Numerados RF-local-1... Use N/A só em chore puro, com motivo. -->
 
-## 9. Technical Requirements
-<!-- Mandatory. Runtime, contracts, paths, IAM/secrets, cost constraints, forbidden technologies. -->
+## 9. Requisitos técnicos
+<!-- Obrigatório. Runtime, contratos, caminhos, IAM/segredos, custo, tecnologias proibidas. -->
 
-## 10. Implementation Guidance
-<!-- Conditional. Allowed hints and declared module homes. Must not prescribe every line. Must not hide a decision. -->
+## 10. Orientação de implementação
+<!-- Condicional. Dicas permitidas e diretórios declarados. Não prescreva cada linha. Não esconda uma decisão. -->
 
-## 11. Acceptance Criteria
-<!-- Mandatory. Numbered, objective, pass/fail. Include failure behavior when the spec defines it. -->
+## 11. Critérios de aceite
+<!-- Obrigatório. Numerados, objetivos, passa/falha. Inclua comportamento de falha quando a spec definir. -->
 
-## 12. Test Strategy
-<!-- Mandatory. Commands, fixtures, what not to call, CI vs local. -->
+## 12. Estratégia de teste
+<!-- Obrigatório. Comandos, fixtures, o que não chamar, CI vs local. -->
 
-## 13. Dependencies
-<!-- Mandatory. Issue IDs, decisions, artifacts, access. Use `none` if independent. Mark sequential vs parallel. -->
+## 13. Dependências
+<!-- Obrigatório. IDs de issue, decisões, artefatos, acesso. Use `nenhuma` se for independente. Marque sequencial vs paralelo. -->
 
-## 14. Constraints
-<!-- Mandatory. Locked architecture, BR, legal, security, cost. Repeat only what this issue can violate. -->
+## 14. Restrições
+<!-- Obrigatório. Arquitetura travada, BR, jurídico, segurança, custo. Repita só o que esta issue pode violar. -->
 
-## 15. Expected Evidence
-<!-- Mandatory. What the coding agent must return. Align with DoD §3. -->
+## 15. Evidência esperada
+<!-- Obrigatório. O que o agente de código deve devolver. Alinhe com a DoD §3. -->
 
 ## 16. Definition of Done
-<!-- Mandatory. Point to docs/backlog/04-definition-of-done.md and add issue-specific Done checks. Do not copy the whole DoD. -->
+<!-- Obrigatório. Aponte para docs/backlog/04-definition-of-done.md e acrescente checagens específicas da issue. Não copie a DoD inteira. -->
 
-## 17. Open Questions
-<!-- Mandatory. `none`, or classified items. Material questions keep the issue out of READY. -->
+## 17. Perguntas em aberto
+<!-- Obrigatório. `nenhuma`, ou itens classificados. Pergunta material impede READY. -->
 
-## 18. Readiness Status
-<!-- Mandatory. DRAFT | NEEDS_REFINEMENT | BLOCKED | READY. Include the DoR fail reasons if not READY. -->
+## 18. Status de prontidão
+<!-- Obrigatório. DRAFT | NEEDS_REFINEMENT | BLOCKED | READY. Se não estiver READY, liste os IDs da DoR que falharam. -->
 ```
 
 ---
 
-## Field guide
+## Guia de campos
 
-### Title — Mandatory
+### Título — Obrigatório
 
-**Purpose:** identify the unit of work in lists and agent selection.
+**Propósito:** identificar a unidade de trabalho em listas e na seleção do agente.
 
-**Write:** verb + object + distinguishing constraint.  
-**Fail:** “Data platform”, “Fix stuff”, “Phase 2”, titles that hide two outcomes.
+**Escreva:** verbo + objeto + restrição distintiva, em pt-BR.  
+**Falha:** “Plataforma de dados”, “Corrigir coisas”, “Fase 2”, títulos que escondem dois resultados.
 
-### 1. Issue Type — Mandatory
+### 1. Tipo da issue — Obrigatório
 
-**Purpose:** select DoR/DoD variants and whether a coding agent may receive the item.
+**Propósito:** escolher a variante de DoR/DoD e se um agente de código pode receber o item.
 
-**Write:** exactly one type from the framework.  
-**Fail:** using Feature for a parent and an implementation issue interchangeably; calling a spike a feature.
+**Escreva:** exatamente um tipo do framework.  
+**Falha:** usar Feature para pai e para issue de implementação ao mesmo tempo; chamar spike de feature.
 
-### 2. Epic / Domain — Mandatory
+### 2. Épico / Domínio — Obrigatório
 
-**Purpose:** place the issue in AP, ADP, AMI, Platform, or Docs, and under one epic.
+**Propósito:** colocar a issue em AP, ADP, AMI, Plataforma ou Docs, e sob um épico.
 
-**Write:** `Epic: Bronze ingest · Domain: ADP`  
-**Fail:** no domain; two domains without a declared primary owner.
+**Escreva:** `Épico: Ingestão Bronze · Domínio: ADP`  
+**Falha:** sem domínio; dois domínios sem dono primário declarado.
 
-### 3. Objective — Mandatory
+### 3. Objetivo — Obrigatório
 
-**Purpose:** state the outcome.
+**Propósito:** declarar o resultado.
 
-**Write:** observable result.  
-**Fail:** restating the title; mixing objectives.
+**Escreva:** resultado observável.  
+**Falha:** repetir o título; misturar objetivos.
 
-### 4. Business or Technical Context — Mandatory
+### 4. Contexto de negócio ou técnico — Obrigatório
 
-**Purpose:** give the agent the current-state facts it cannot infer safely.
+**Propósito:** dar ao agente os fatos do estado atual que ele não pode inferir com segurança.
 
-**Write:** what exists today, which spec gap this closes, which user or operator is affected.  
-**Fail:** describing Airflow/dbt/S3 as already running; omitting the defect that motivated a bug.
+**Escreva:** o que existe hoje, qual lacuna da spec isto fecha, qual usuário ou operador é afetado.  
+**Falha:** descrever Airflow/dbt/S3 como já em execução; omitir o defeito que motivou um bug.
 
-### 5. Scope — Mandatory
+### 5. Escopo — Obrigatório
 
-**Purpose:** bound the change.
+**Propósito:** limitar a mudança.
 
-**Write:** deliverables and allowed directories.  
-**Fail:** “as needed”; entire planes; silent refactors.
+**Escreva:** entregáveis e diretórios permitidos.  
+**Falha:** “conforme necessário”; planos inteiros; refactors silenciosos.
 
-### 6. Out of Scope — Mandatory
+### 6. Fora de escopo — Obrigatório
 
-**Purpose:** stop helpful over-implementation.
+**Propósito:** impedir implementação além do pedido.
 
-**Write:** the next slice, neighboring planes, and known temptations (Cognito, live scrape, AMI UI, NAT, rating rewrite).  
-**Fail:** empty; “anything else”.
+**Escreva:** a próxima fatia, planos vizinhos e tentações conhecidas (Cognito, scrape ao vivo, UI de AMI, NAT, reescrita de rating).  
+**Falha:** vazio; “qualquer outra coisa”.
 
-### 7. References — Mandatory
+### 7. Referências — Obrigatório
 
-**Purpose:** point to authority without pasting whole specs.
+**Propósito:** apontar a autoridade sem colar specs inteiras.
 
-**Write:** `docs/brand-new-car-2.0/04-data-architecture.md` §3.1; code paths; ADR status.  
-**Fail:** folder-only links; Portuguese path when English exists; citing stale `docs/implementation_plan.md` as authority.
+**Escreva:** `docs/brand-new-car-2.0/04-data-architecture.md` §3.1; caminhos de código; status do ADR.  
+**Falha:** link só para pasta; citar `docs/implementation_plan.md` obsoleto como autoridade. A prosa da referência pode estar em pt-BR; o caminho do arquivo permanece o original.
 
-### 8. Functional Requirements — Conditional
+### 8. Requisitos funcionais — Condicional
 
-**Purpose:** list behavior the system must exhibit.
+**Propósito:** listar o comportamento que o sistema deve exibir.
 
-**Write:** numbered, testable statements. Cite BR IDs for rule-sensitive work.  
-**Fail:** design essays; requirements that contradict Out of Scope.
+**Escreva:** afirmações numeradas e testáveis. Cite IDs de BR no trabalho sensível a regra.  
+**Falha:** ensaio de design; requisitos que contradizem Fora de escopo.
 
-### 9. Technical Requirements — Mandatory
+### 9. Requisitos técnicos — Obrigatório
 
-**Purpose:** bind runtime and contracts.
+**Propósito:** amarrar runtime e contratos.
 
-**Write:** environment, inputs/outputs, idempotency, metadata files, IAM, secret rules.  
-**Fail:** “use AWS”; omitting “must not call Webmotors” on a processing issue.
+**Escreva:** ambiente, entradas/saídas, idempotência, arquivos de metadado, IAM, regras de segredo.  
+**Falha:** “usar AWS”; omitir “não deve chamar a Webmotors” numa issue de processamento.
 
-### 10. Implementation Guidance — Conditional
+### 10. Orientação de implementação — Condicional
 
-**Purpose:** reduce thrash without removing engineering judgment.
+**Propósito:** reduzir retrabalho sem tirar o julgamento de engenharia.
 
-**Write:** module home, existing functions to reuse, fixture location, suggested split already decided by the issue.  
-**Fail:** a full code dump; “choose Fargate or local”; guidance that contradicts Technical Requirements.
+**Escreva:** diretório do módulo, funções existentes a reutilizar, local da fixture, divisão já decidida pela issue.  
+**Falha:** dump de código completo; “escolha Fargate ou local”; orientação que contradiz Requisitos técnicos.
 
-### 11. Acceptance Criteria — Mandatory
+### 11. Critérios de aceite — Obrigatório
 
-**Purpose:** make Done decidable.
+**Propósito:** tornar o Done decidível.
 
-**Write:** AC-1… with Given/When/Then. Include negative cases: auth failure, quality-gate failure, missing snapshot.  
-**Fail:** subjective criteria; criteria that need an undocumented constant.
+**Escreva:** CA-1… com Dado/Quando/Então. Inclua casos negativos: falha de auth, falha do gate de qualidade, snapshot ausente.  
+**Falha:** critério subjetivo; critério que depende de constante não documentada.
 
-### 12. Test Strategy — Mandatory
+### 12. Estratégia de teste — Obrigatório
 
-**Purpose:** tell the agent how to prove AC.
+**Propósito:** dizer ao agente como provar os critérios de aceite.
 
-**Write:** commands from [`docs/development/setup.md`](../development/setup.md) plus issue-specific tests. State whether CI must run them.  
-**Fail:** “manual check only” for contract work; requiring live cookies in CI.
+**Escreva:** comandos de [`docs/development/setup.md`](../development/setup.md) mais testes específicos da issue. Diga se o CI deve executá-los.  
+**Falha:** “só checagem manual” em trabalho de contrato; exigir cookie ao vivo no CI.
 
-### 13. Dependencies — Mandatory
+### 13. Dependências — Obrigatório
 
-**Purpose:** keep the manager from delegating too early.
+**Propósito:** impedir que o gerente delegue cedo demais.
 
-**Write:** predecessor IDs and decision IDs. Say `parallel with #N` when safe.  
-**Fail:** blank; circular “depends on the epic”.
+**Escreva:** IDs predecessores e IDs de decisão. Diga `paralelo com #N` quando for seguro.  
+**Falha:** em branco; “depende do épico”.
 
-### 14. Constraints — Mandatory
+### 14. Restrições — Obrigatório
 
-**Purpose:** list the few locked rules this issue can break.
+**Propósito:** listar as poucas regras travadas que esta issue pode quebrar.
 
-**Write:** 3–8 constraints.  
-**Fail:** pasting the entire architecture; omitting NFR-SEC-SECRET on ingest.
+**Escreva:** 3–8 restrições.  
+**Falha:** colar a arquitetura inteira; omitir NFR-SEC-SECRET na ingestão.
 
-### 15. Expected Evidence — Mandatory
+### 15. Evidência esperada — Obrigatório
 
-**Purpose:** make review possible.
+**Propósito:** tornar a revisão possível.
 
-**Write:** files, commands, samples, screenshots, limitation notes.  
-**Fail:** “PR opened”.
+**Escreva:** arquivos, comandos, amostras, capturas, notas de limitação.  
+**Falha:** “PR aberto”.
 
-### 16. Definition of Done — Mandatory
+### 16. Definition of Done — Obrigatório
 
-**Purpose:** keep the completion gate visible without mixing it into DoR.
+**Propósito:** manter o gate de conclusão visível sem misturá-lo com a DoR.
 
-**Write:** link to the standalone DoD plus 2–5 issue-specific Done checks.  
-**Fail:** copying readiness criteria into Done; “code complete”.
+**Escreva:** link para a DoD standalone mais 2–5 checagens específicas da issue.  
+**Falha:** copiar critérios de prontidão para o Done; “código completo”.
 
-### 17. Open Questions — Mandatory
+### 17. Perguntas em aberto — Obrigatório
 
-**Purpose:** force classification.
+**Propósito:** forçar classificação.
 
-**Write:** `none`, or each question tagged `coding-detail` or `blocker`.  
-**Fail:** hidden TBDs; questions that the agent is told to “use judgment” on.
+**Escreva:** `nenhuma`, ou cada pergunta marcada como `detalhe-de-código` ou `bloqueio`.  
+**Falha:** TBD escondido; perguntas em que o agente é mandado a “usar julgamento”.
 
-### 18. Readiness Status — Mandatory
+### 18. Status de prontidão — Obrigatório
 
-**Purpose:** manager selection.
+**Propósito:** seleção pelo gerente.
 
-**Write:** one status and, if not READY, the failed DoR IDs.  
-**Fail:** READY with open blockers; using GitHub “open” as readiness.
-
----
-
-## Writing rules
-
-- Prefer English, matching the canonical specs.
-- Cite IDs (`FR-ADP-23`, `BR-11`, `Q3`) instead of paraphrasing them loosely.
-- Do not paste entire architecture sections.
-- Do not include secrets, live listing payloads, or seller PII.
-- One issue, one pull request, unless the issue is a parent.
-- Parents (Epic, Feature) use the same headings, but Implementation Guidance says `not executable`.
+**Escreva:** um status e, se não estiver READY, os IDs da DoR que falharam.  
+**Falha:** READY com bloqueio aberto; usar “open” do GitHub como prontidão.
 
 ---
 
-## Minimal filled example
+## Regras de redação
 
-See the hypothetical Silver-from-Bronze issue in [05-pilot-validation.md](05-pilot-validation.md). That example is illustrative. It is not an authorized GitHub Issue.
+- Escreva título, seções e prosa da issue em **pt-BR**.
+- Cite IDs (`FR-ADP-23`, `BR-11`, `Q3`) em vez de parafraseá-los de forma frouxa.
+- Não cole seções inteiras de arquitetura.
+- Não inclua segredos, payloads reais de anúncio ou PII de vendedor.
+- Uma issue, um pull request, salvo se a issue for um pai.
+- Pais (Épico, Feature) usam os mesmos títulos de seção, mas a Orientação de implementação diz `não executável`.
+- Specs de arquitetura em inglês continuam a autoridade. Não reescreva a issue a partir da tradução `pt-br/` se o original divergir.
+
+---
+
+## Exemplo mínimo preenchido
+
+Veja a issue hipotética de Silver a partir de Bronze em [05-pilot-validation.md](05-pilot-validation.md). Esse exemplo é ilustrativo. Não é uma GitHub Issue autorizada.

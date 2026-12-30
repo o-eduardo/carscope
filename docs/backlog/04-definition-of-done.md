@@ -66,7 +66,7 @@ Parents are Done only when their child implementation issues are Done. A parent 
 
 ## 3. Evidence pack the coding agent must return
 
-The PR or completion comment must include:
+The PR or completion comment must include the following, written in pt-BR when it is prose for human review:
 
 1. **Files created or modified** — paths only, grouped by purpose.
 2. **Tests executed and results** — exact commands and pass/fail counts.

@@ -4,6 +4,8 @@ This folder defines how CarScope development work is decomposed, specified, vali
 
 **Status:** methodology only. No GitHub Issues, labels, milestones, or application code are created by these documents.
 
+**Issue language:** future issue titles and bodies are written in **pt-BR** so they can be reviewed. Spec IDs, file paths, commands, and readiness tokens stay unchanged. English architecture specs remain authoritative.
+
 | # | Document | Purpose |
 |---|----------|---------|
 | 0 | [Documentation audit](00-documentation-audit.md) | Artifact inventory, source of truth, gaps, contradictions |

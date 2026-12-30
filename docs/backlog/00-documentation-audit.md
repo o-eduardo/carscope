@@ -245,7 +245,7 @@ Shared foundations that many issues will need: repository conventions, secret ha
 
 ## 8. Implications for backlog creation
 
-1. Write issues against English `02`–`07`, current code, and accepted ADRs. Do not write issues from stale notes or from discovery facts that the repo has already superseded.
+1. Write issues against English `02`–`07`, current code, and accepted ADRs. Do not write issues from stale notes or from discovery facts that the repo has already superseded. Issue titles and bodies themselves are written in pt-BR for human review.
 2. Do not mark an issue READY if it depends on Q1, an unnamed Pages host, an unnumbered AMI n-gate, unspecified fuel/engine mapping, or an unsigned change to an ADR candidate.
 3. Record spec defaults as constraints when the issue adopts them. Do not pretend those defaults are signed ADRs.
 4. Split hybrid data-platform work by contract: Bronze, Silver, dbt/quality, publish, replay, consume. Keep each slice independently verifiable with fixtures.

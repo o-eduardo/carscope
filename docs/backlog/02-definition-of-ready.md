@@ -6,6 +6,8 @@
 
 An AI manager agent evaluates this checklist. A high score never overrides a failed mandatory criterion.
 
+Issue titles and bodies must be in pt-BR. Spec IDs, file paths, commands, and readiness tokens stay unchanged. An English issue body is `NEEDS_REFINEMENT`.
+
 ---
 
 ## 1. Status values
@@ -38,7 +40,7 @@ Each criterion is **Mandatory (M)** or **Conditional (C)**. Conditional criteria
 
 **Insufficient:** “improve pipeline”, “work on data”, “implement architecture”.
 
-**AI check:** Objective is present, singular, and not a restatement of the title alone.
+**AI check:** Objective is present, singular, written in pt-BR, and not a restatement of the title alone. Also fail D1 if the title is not in pt-BR.
 
 ### D2. Context and motivation — M
 
@@ -266,26 +268,28 @@ Readiness                            DRAFT | NEEDS_REFINEMENT | BLOCKED | READY
 
 ## 7. Pass and fail examples
 
-### Pass — Lambda health-threshold parity
+Issue titles and bodies in these examples follow the pt-BR rule. Spec IDs and paths stay unchanged.
 
-The issue states: change `infra/lambda/handler.mjs` defaults to thresholds 35/50/65, include `veiculos: []` and `valorEntradaDisponivel`, keep `USER#default`, do not add Cognito. Acceptance cites BR-01 and `03` §2.4. Tests cover GET empty defaults and PUT round-trip of `veiculos`. Out of scope: CORS, hosting, identity. References: PRD FR-AP-04, architecture `03` §2.4, current handler. Open questions: none.
+### Pass — “Alinhar defaults de saúde da Lambda ao BR-01”
 
-Result: `READY` once the issue body is complete. Q1 does not block this defect fix.
+A issue diz: alterar defaults de `infra/lambda/handler.mjs` para thresholds 35/50/65, incluir `veiculos: []` e `valorEntradaDisponivel`, manter `USER#default`, não adicionar Cognito. O aceite cita BR-01 e `03` §2.4. Os testes cobrem defaults vazios no GET e round-trip de `veiculos` no PUT. Fora de escopo: CORS, hosting, identidade. Referências: PRD FR-AP-04, arquitetura `03` §2.4, handler atual. Perguntas em aberto: nenhuma.
 
-### Fail — “Implement Market Intelligence”
+Resultado: `READY` quando o corpo da issue estiver completo. Q1 não bloqueia esta correção.
 
-Objective is a whole phase. No n minimum. No Gold contract. Mixes dbt marts and SPA charts. AMI n-gate is undocumented.
+### Fail — “Implementar Market Intelligence”
 
-Result: `BLOCKED` on the missing n minimum and missing Gold AMI contract; also too broad.
+O objetivo é uma fase inteira. Sem mínimo de n. Sem contrato Gold. Mistura marts dbt e gráficos da SPA. O n-gate de AMI não está documentado.
 
-### Fail — “Process Bronze on Fargate”
+Resultado: `BLOCKED` pelo mínimo de n ausente e pelo contrato Gold de AMI ausente; também amplo demais.
 
-No Bronze contract, no fixture, no image/runtime choice, no statement that Webmotors must not be called, no quality-gate behavior.
+### Fail — “Processar Bronze no Fargate”
 
-Result: `NEEDS_REFINEMENT` if those fields are merely unwritten and predecessors exist; `BLOCKED` if Bronze/fixtures/Terraform do not exist yet.
+Sem contrato Bronze, sem fixture, sem escolha de imagem/runtime, sem dizer que a Webmotors não deve ser chamada, sem comportamento do gate de qualidade.
 
-### Fail — high score, missing hard criterion
+Resultado: `NEEDS_REFINEMENT` se esses campos só não foram escritos e os predecessores existem; `BLOCKED` se Bronze/fixtures/Terraform ainda não existem.
 
-All prose fields are filled. Acceptance criteria say “Silver looks correct”.
+### Fail — nota alta, critério duro ausente
 
-Result: `NEEDS_REFINEMENT`. Score cannot rescue D7.
+Todos os campos de prosa estão preenchidos. Os critérios de aceite dizem “o Silver parece correto”.
+
+Resultado: `NEEDS_REFINEMENT`. A nota não salva D7.
