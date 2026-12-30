@@ -94,19 +94,12 @@ Evidência faltando é falha de Done, mesmo que o código pareça funcionar.
 
 ### Automotive Data Platform
 
-- Issues de ingest nunca gravam Gold `*_latest`.
-- Issues de processamento nunca chamam a Webmotors e nunca recebem cookies de ingest.
-- Issues de replay comprovam rebuild derivado só a partir de Bronze.
-- Gates de qualidade falhos deixam o `*_latest` anterior intacto.
-- Replay de observação substitui o lote; não duplica fatos.
-- `no_longer_observed` nunca é rotulado como vendido.
-- PII de vendedor fica fora do Gold destinado à SPA.
+Não se aplica neste repositório. As regras de Done da ADP vivem no `carscope-data`.
 
 ### Infraestrutura
 
-- Sem recursos de custo ocioso proibidos no MVP: NAT Gateway, MWAA, Fargate always-on, Secrets Manager para jobs de processamento.
-- Task definitions não usam tags `latest` flutuantes.
-- IAM bate com o plano: ingest, operador Airflow, task Fargate, leitura pública de Gold.
+- SAM/DynamoDB congelados continuam opcionais e locais.
+- Não adicionar hosting, Cognito ou exposição pública de Gold salvo se a issue autorizar.
 
 ---
 

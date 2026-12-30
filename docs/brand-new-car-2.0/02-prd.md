@@ -1,9 +1,11 @@
 # Deliverable 2 — Product Requirements Document
 
 **Product:** CarScope (Brand New Car 2.0 specs)  
-**Companion:** [01-discovery-report.md](01-discovery-report.md) · [06-architecture-review.md](06-architecture-review.md)  
+**Companion:** [01-discovery-report.md](01-discovery-report.md) · [carscope-data 06](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/06-architecture-review.md)  
 **Status:** Specification. Requirements are product intent; technology is constrained in [03](03-technical-architecture.md).  
 **Review update (2026-12-21):** ADP may use on-demand Fargate for downstream processing; Webmotors ingest stays local; any stored Bronze batch must be reprocessable without a new Webmotors call.
+
+**Split update (2026-12-30):** ADP lives in [`carscope-data`](https://github.com/o-eduardo/carscope-data) and is priority 1. This app stays local. Hosting, Cognito, and remote API are out of the active plan. “Usable public product” is no longer the first delivery goal.
 
 Legend: **FR** functional · **NFR** non-functional · **BR** business rule.  
 **AP** = Application Platform · **ADP** = Automotive Data Platform.
@@ -28,8 +30,8 @@ It helps a person in Brazil:
 
 | Goal | Success looks like |
 |------|--------------------|
-| Usable public product | A stranger can complete the core journey without the author’s laptop running Car Hunter |
-| Portfolio | Clear SE / DE / analytics / cloud story, without fake scale |
+| Local usable app | The buyer completes the core journey on the author’s machine; hosting is deferred |
+| Portfolio | Data Engineering evidence lives in `carscope-data`; this repo keeps the decision product |
 
 **Cost efficiency is a product requirement**, not an infra afterthought (NFR-COST).
 
@@ -130,14 +132,14 @@ Buyer/Owner selects a **vehicle configuration** (make, model, model year, trim, 
 
 | Domain | Intent | Source today |
 |--------|--------|----------------|
-| Acquisition | Search/detail from Webmotors | scripts/webmotors |
-| Orchestration | Schedule, retry, run metadata | runner.py (no Airflow) |
-| Medallion storage | Bronze raw, silver normalized, gold products | Missing |
-| Quality | Tests, dedup, health of search | Partial (Python tests, search health) |
+| Acquisition | Search/detail from Webmotors | [`carscope-data` Hunter](https://github.com/o-eduardo/carscope-data) |
+| Orchestration | Schedule, retry, run metadata | Dagster in `carscope-data` (L0 empty; assets Planned) |
+| Medallion storage | Bronze raw, silver normalized, gold products | Planned in `carscope-data` |
+| Quality | Tests, dedup, health of search | Hunter tests Implemented; Soda/dbt Planned |
 | History | Listing snapshots vs market aggregates | Dated reports only |
 | Vehicle configuration identity | Comparable trims without SKU | Missing (`versao` string + listingId) |
 | Market Intelligence products | Price/volume series for SPA | Missing |
-| Publish | Contract for the app | import-bundle on :8765 |
+| Publish | Contract for the app | import-bundle on :8765 until Gold exists |
 
 ### 4.3 Automotive Market Intelligence (AMI)
 
@@ -251,7 +253,7 @@ New functional domain. Consumed by the SPA; computed on ADP gold. Distinct from 
 | BR-08 | Garage merge does not replace user backup | DataBackup / AppContext |
 | BR-09 | BV rates currently mirror Santander (documented limitation) | calculations.js |
 | BR-10 | Market Intelligence uses **listed (ask) prices**, never claimed as transacted | this PRD |
-| BR-11 | Absence from a later hunt ≠ sold | this PRD / [04](04-data-architecture.md) |
+| BR-11 | Absence from a later hunt ≠ sold | this PRD / [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) |
 | BR-12 | Default comparable set is `vehicle_config_id`; looser grain requires explicit UI | this PRD |
 | BR-13 | Descriptive AMI must not state causality (EV vs ICE) | this PRD |
 
@@ -261,31 +263,31 @@ Rule changes require a versioned update to the corresponding `docs/regras *.md` 
 
 ## 8. MVP scope and explicit exclusions
 
-### Phase 1 — Usable product MVP (Application)
+### Phase 1 — Local application (active)
 
 **In**
 
 - Existing product journeys J1, J2, J4, J5 with local persistence.
-- Cloud static hosting of the SPA.
-- Remote workspace API with payload parity (`veiculos`, thresholds aligned).
 - Product README, automated tests in CI, backup/restore.
-- Identity **if approved**; otherwise localStorage-first public demo.
+- Garage import from the Hunter operator on `:8765` until Gold exists.
 
-**Out**
+**Out of the active plan**
 
-- Airflow / dbt / DuckDB.
+- Cloud static hosting of the SPA.
+- Remote workspace API and Cognito.
 - Production browser calls to Webmotors.
 - Official market data partnership.
 - Mobile apps, i18n beyond current PT-BR UI.
-- Postgres as an application database, Spark, Iceberg, Kafka, MinIO.
+- Postgres as an application database, Spark, Kafka, MinIO.
 - Real-time hunt from a user click in production.
-- Fargate Webmotors ingest.
+
+ADP is priority 1 and is implemented in [`carscope-data`](https://github.com/o-eduardo/carscope-data), not as a later phase after a public URL.
 
 ### Phase 2 — Automotive Data Platform
 
-**In:** J3 via published snapshot, J6 Compose local, Bronze raw on S3, Silver/Gold, quality tests, **append-only listing observations**, `dim_vehicle_configuration`, observation states (FR-ADP-13–17), on-demand downstream processing, **Bronze replay without Webmotors** (FR-ADP-21–24).
+Owned by `carscope-data`. Sequence is L0–L4: local-first lake, Dagster, Iceberg, dbt/Gold publish, replay and quality. See the data-repo roadmap. This app consumes published JSON after L3.
 
-**Out:** Cloud-hosted Airflow; Fargate ingest; auto token refresh; multi-source (OLX, iCarros) except as later phase; AMI charts in the SPA (needs gold series first); MWAA; NAT Gateway.
+**Out:** Cloud-hosted orchestration in the first increment; Fargate ingest; auto token refresh; multi-source (OLX, iCarros) except as later phase; AMI charts in the SPA (needs gold series first); MWAA; NAT Gateway.
 
 ### Phase 3 — Market Intelligence (descriptive)
 
@@ -295,7 +297,7 @@ Rule changes require a versioned update to the corresponding `docs/regras *.md` 
 
 ### Phase 4 — Research (not product MVP)
 
-**Evaluate later:** association studies between electrified mix and ICE listed prices; regression / causal inference **only** with documented confounders and coverage (see [04](04-data-architecture.md) §16). Spark, Iceberg — only if volume justifies them.
+**Evaluate later:** association studies between electrified mix and ICE listed prices; regression / causal inference **only** with documented confounders and coverage (see [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) §16). Spark remains out unless volume justifies it. Iceberg is in the data MVP.
 
 ---
 

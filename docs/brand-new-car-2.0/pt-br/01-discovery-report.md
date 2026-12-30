@@ -7,7 +7,9 @@
 
 Os fatos abaixo foram confirmados no workspace. Recomendações estão identificadas como tal.
 
-**Follow-on (2026-12-21):** esta discovery permanece o snapshot AS-IS. A review de arquitetura de Data Engineering está em [06-architecture-review.md](06-architecture-review.md). Arquitetura alvo, contratos de dados e roadmap DE foram atualizados em [03](03-technical-architecture.md), [04](04-data-architecture.md) e [05](05-roadmap-and-decisions.md). Os fatos da discovery não foram reescritos.
+**Follow-on (2026-12-21):** esta discovery permanece o snapshot AS-IS. A review de arquitetura de Data Engineering está em [carscope-data 06](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/06-architecture-review.md). Arquitetura alvo, contratos de dados e roadmap DE foram atualizados em [03](03-technical-architecture.md), [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) e [05](05-roadmap-and-decisions.md). Os fatos da discovery não foram reescritos.
+
+**Separação (2026-12-30):** o código do Hunter e os documentos 04/06/07 agora vivem no [`carscope-data`](https://github.com/o-eduardo/carscope-data). Paths abaixo que citam `scripts/webmotors/` são históricos.
 
 ---
 
@@ -306,7 +308,7 @@ Inspect-first contra Hunter + SPA **existentes**. Descriptive market series não
 | “Preços desde que comprei em 2019” | **Não** só com Webmotors forward-only. Bootstrap de `results/achados-*` é esparso, viesado às hunter lanes, não é census de mercado. |
 | Preços reais (IPCA) | **Sim** depois de join com IPCA público (IBGE). Independente da Webmotors. |
 | Overlay FIPE | **Talvez** — não está no repo; source de **reference** opcional/licenciada, não bronze de listings. |
-| Causal “EVs causaram depreciação de ICE” | **Não** só com listing observations. Confounders dominam (ver [04](04-data-architecture.md) §16). |
+| Causal “EVs causaram depreciação de ICE” | **Não** só com listing observations. Confounders dominam (ver [carscope-data 04](https://github.com/o-eduardo/carscope-data/blob/main/docs/brand-new-car-2.0/04-data-architecture.md) §16). |
 
 ### 12.2 Vehicle identity (não usar SKU)
 

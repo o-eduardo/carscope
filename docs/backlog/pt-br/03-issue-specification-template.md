@@ -35,7 +35,7 @@ Original em inglês: [`../03-issue-specification-template.md`](../03-issue-speci
 <!-- Obrigatório. Estado atual, por que agora, o que falha se for pulado. Marque Implemented vs Planned com honestidade. -->
 
 ## 5. Escopo
-<!-- Obrigatório. Entregáveis no escopo. Nomeie os diretórios quando souber: src/, scripts/, infra/, orchestration/, processing/, analytics/dbt/. -->
+<!-- Obrigatório. Entregáveis no escopo. Nomeie os diretórios quando souber: src/, infra/lambda/, infra/template.yaml. Trabalho ADP vive no carscope-data. -->
 
 ## 6. Fora de escopo
 <!-- Obrigatório. Trabalho vizinho que o agente não deve começar. -->
@@ -114,7 +114,7 @@ Original em inglês: [`../03-issue-specification-template.md`](../03-issue-speci
 **Propósito:** dar ao agente os fatos do estado atual que ele não pode inferir com segurança.
 
 **Escreva:** o que existe hoje, qual lacuna da spec isto fecha, qual usuário ou operador é afetado.  
-**Falha:** descrever Airflow/dbt/S3 como já em execução; omitir o defeito que motivou um bug.
+**Falha:** descrever Gold consume, hosting ou Cognito como já em execução; omitir o defeito que motivou um bug.
 
 ### 5. Escopo — Obrigatório
 
@@ -134,7 +134,7 @@ Original em inglês: [`../03-issue-specification-template.md`](../03-issue-speci
 
 **Propósito:** apontar a autoridade sem colar specs inteiras.
 
-**Escreva:** `docs/brand-new-car-2.0/04-data-architecture.md` §3.1; caminhos de código; status do ADR.  
+**Escreva:** spec local (`02`/`03`/`05`) ou link para `carscope-data` `04`; caminhos de código; status do ADR.  
 **Falha:** link só para pasta; citar `docs/implementation_plan.md` obsoleto como autoridade. A prosa da referência pode estar em pt-BR; o caminho do arquivo permanece o original.
 
 ### 8. Requisitos funcionais — Condicional

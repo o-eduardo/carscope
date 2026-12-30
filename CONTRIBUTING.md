@@ -10,20 +10,9 @@ Thank you for considering a contribution.
 4. Open a pull request with the repository template.
 5. Keep `main` protected. Do not push directly to `main` after the foundation commit.
 
-Examples:
+Issues in this repository follow the [backlog framework](docs/backlog/README.md): pt-BR titles and bodies, DoR before development, DoD before acceptance.
 
-```text
-feat/spa-gold-import
-fix/backup-version-reimport
-docs/adr-local-ingest
-chore/repo-foundation
-```
-
-```text
-docs: add development setup guide
-ci: add lint and unit-test workflow
-fix(storage): accept backup version 3
-```
+Data-platform work belongs in [`carscope-data`](https://github.com/o-eduardo/carscope-data).
 
 ## Local checks
 
@@ -34,15 +23,7 @@ npm test
 npm run build
 ```
 
-Hunter unit tests:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r scripts/requirements.txt
-cd scripts
-python -m unittest webmotors.test_import_contract webmotors.test_rating_soft webmotors.test_search_health webmotors.test_triage_leilao
-```
+Hunter unit tests run in `carscope-data`.
 
 ## Security and data rules
 
@@ -50,15 +31,14 @@ python -m unittest webmotors.test_import_contract webmotors.test_rating_soft web
 - Never commit hunt reports, raw Webmotors captures, listing photos, or seller contact data.
 - Use synthetic fixtures in tests and documentation.
 - Do not put real seller names, phones, addresses, or tax IDs in examples or screenshots.
-- Keep personal hunt lanes in a local file that stays out of Git.
 
 ## Documentation rules
 
 - Write Markdown.
 - Prefer Mermaid for architecture diagrams.
 - Label capabilities as **Implemented**, **Planned**, or **Proposed**.
-- Do not describe planned Airflow, dbt, S3, Fargate, or Cognito work as already running.
+- Do not describe planned Gold consume, hosting, or Cognito work as already running.
 
 ## Architecture decisions
 
-Record accepted decisions in `docs/adr/`. Follow [docs/adr/README.md](docs/adr/README.md).
+Record accepted decisions in `docs/adr/`. Follow [docs/adr/README.md](docs/adr/README.md). Data-platform ADRs live in `carscope-data`.
