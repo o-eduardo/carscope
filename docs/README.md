@@ -23,4 +23,4 @@ CarScope is an automotive intelligence product and a Data Engineering portfolio 
 | Hunter import contract | [car-hunter-import-contract.md](car-hunter-import-contract.md) |
 | Product rules and working notes | files in this folder and [brand-new-car-2.0](brand-new-car-2.0/README.md) |
 
-Portuguese specifications live in [brand-new-car-2.0/pt-br/](brand-new-car-2.0/pt-br/README.md).
+Portuguese specifications live in [brand-new-car-2.0/pt-br/](brand-new-car-2.0/pt-br/README.md). Portuguese backlog methodology lives in [backlog/pt-br/](backlog/pt-br/README.md).
