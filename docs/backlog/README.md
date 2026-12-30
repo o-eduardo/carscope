@@ -17,4 +17,4 @@ This folder defines how CarScope development work is decomposed, specified, vali
 
 English architecture specs in [`../brand-new-car-2.0/`](../brand-new-car-2.0/README.md) remain authoritative for product and architecture. These backlog documents do not redesign that architecture.
 
-Portuguese translations of the architecture set live in [`../brand-new-car-2.0/pt-br/`](../brand-new-car-2.0/pt-br/README.md). On divergence, the English original wins.
+Portuguese translations of this backlog set live in [`pt-br/`](pt-br/README.md). Portuguese translations of the architecture set live in [`../brand-new-car-2.0/pt-br/`](../brand-new-car-2.0/pt-br/README.md). On divergence, the English original wins.
