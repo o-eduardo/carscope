@@ -16,6 +16,7 @@ CarScope is an automotive intelligence product and a Data Engineering portfolio 
 | Technical architecture | [brand-new-car-2.0/03-technical-architecture.md](brand-new-car-2.0/03-technical-architecture.md) |
 | Data architecture | [brand-new-car-2.0/04-data-architecture.md](brand-new-car-2.0/04-data-architecture.md) |
 | Data Engineering overview | [data-engineering/overview.md](data-engineering/overview.md) |
+| Backlog engineering framework | [backlog/](backlog/README.md) |
 | ADR conventions | [adr/README.md](adr/README.md) |
 | Local setup | [development/setup.md](development/setup.md) |
 | Portfolio case | [portfolio/README.md](portfolio/README.md) |
